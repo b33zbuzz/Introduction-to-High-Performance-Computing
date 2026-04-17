@@ -1,0 +1,84 @@
+Job start: Tue  6 Jan 21:44:49 CET 2026
+Report: Slurm Configuration
+Job ID: 14343276
+Node list: jrc0736
+Node cabinets and electric groups
+   ActiveFeatures=cpu,rack13,cell07
+The following modules were not unloaded:
+  (Use "module --force purge" to unload all):
+
+  1) Stages/2026
+
+  [01;33mThis stage is deprecated. Please consider moving to a new stage (2026
+or newer)[0m
+
+
+The following have been reloaded with a version change:
+  1) Stages/2026 => Stages/2024
+
+
+Currently Loaded Modules:
+  1) Stages/2024     (S)   6) ncurses/.6.4 (H)  11) libarchive/3.6.2
+  2) GCCcore/.12.3.0 (H)   7) bzip2/.1.0.8 (H)  12) CMake/3.26.3
+  3) zlib/.1.2.13    (H)   8) OpenSSL/1.1       13) OpenBLAS/0.3.23
+  4) binutils/.2.40  (H)   9) cURL/8.0.1
+  5) GCC/12.3.0           10) XZ/.5.4.2    (H)
+
+  Where:
+   H:  Hidden Module
+   S:  Module is Sticky, requires --force to unload or purge
+
+ 
+
+
+dgemm_naive
+                kernel        size        wset      niter   timing          gb         gbs       gflop      gflops
+           dgemm_naive          64   9.830e-05      35225    1.249   4.617e+00   3.698e+00   1.890e+01   1.514e+01
+           dgemm_naive         128   3.932e-04      36425    2.113   1.910e+01   9.037e+00   1.546e+02   7.314e+01
+           dgemm_naive         256   1.573e-03       3298    1.539   6.916e+00   4.493e+00   1.113e+02   7.231e+01
+           dgemm_naive         512   6.291e-03        242    1.920   2.030e+00   1.057e+00   6.515e+01   3.394e+01
+           dgemm_naive        1024   2.517e-02         34    2.105   1.141e+00   5.419e-01   7.312e+01   3.473e+01
+           dgemm_naive        2048   1.007e-01          2   11.215   2.684e-01   2.394e-02   3.438e+01   3.066e+00
+           dgemm_naive        4096   4.027e-01          2  164.994   1.074e+00   6.508e-03   2.750e+02   1.667e+00
+
+
+
+dgemm_md
+                kernel        size        wset      niter   timing          gb         gbs       gflop      gflops
+              dgemm_md          64   9.830e-05      57030    2.218   7.475e+00   3.370e+00   3.060e+01   1.380e+01
+              dgemm_md         128   3.932e-04      24389    2.162   1.279e+01   5.914e+00   1.035e+02   4.787e+01
+              dgemm_md         256   1.573e-03       3818    1.858   8.007e+00   4.310e+00   1.289e+02   6.936e+01
+              dgemm_md         512   6.291e-03        250    2.062   2.097e+00   1.017e+00   6.731e+01   3.265e+01
+              dgemm_md        1024   2.517e-02         27    1.730   9.060e-01   5.237e-01   5.807e+01   3.357e+01
+              dgemm_md        2048   1.007e-01          2   12.947   2.684e-01   2.073e-02   3.438e+01   2.656e+00
+              dgemm_md        4096   4.027e-01          2  166.423   1.074e+00   6.452e-03   2.750e+02   1.652e+00
+
+
+
+dgemm_loop_interchange
+                kernel        size        wset      niter   timing          gb         gbs       gflop      gflops
+dgemm_loop_interchange          64   9.830e-05      53924    1.858   7.068e+00   3.803e+00   2.893e+01   1.557e+01
+dgemm_loop_interchange         128   3.932e-04      51535    2.009   2.702e+01   1.345e+01   2.187e+02   1.088e+02
+dgemm_loop_interchange         256   1.573e-03      20820    1.307   4.366e+01   3.340e+01   7.027e+02   5.376e+02
+dgemm_loop_interchange         512   6.291e-03       3582    1.417   3.005e+01   2.121e+01   9.644e+02   6.807e+02
+dgemm_loop_interchange        1024   2.517e-02        527    1.465   1.768e+01   1.207e+01   1.133e+03   7.736e+02
+dgemm_loop_interchange        2048   1.007e-01         14    2.277   1.879e+00   8.254e-01   2.407e+02   1.057e+02
+dgemm_loop_interchange        4096   4.027e-01          3    4.971   1.611e+00   3.240e-01   4.125e+02   8.297e+01
+dgemm_loop_interchange        8192   1.611e+00          2  119.442   4.295e+00   3.596e-02   2.199e+03   1.841e+01
+
+
+
+dgemm_kokkos_kernels
+                kernel        size        wset      niter   timing          gb         gbs       gflop      gflops
+  dgemm_kokkos_kernels          64   9.830e-05      33723    0.500   4.420e+00   8.842e+00   1.809e+01   3.620e+01
+  dgemm_kokkos_kernels         128   3.932e-04      12231    0.944   6.413e+00   6.796e+00   5.190e+01   5.501e+01
+  dgemm_kokkos_kernels         256   1.573e-03       6744    1.213   1.414e+01   1.166e+01   2.276e+02   1.877e+02
+  dgemm_kokkos_kernels         512   6.291e-03       1508    1.147   1.265e+01   1.103e+01   4.060e+02   3.540e+02
+  dgemm_kokkos_kernels        1024   2.517e-02        368    1.209   1.235e+01   1.021e+01   7.914e+02   6.545e+02
+  dgemm_kokkos_kernels        2048   1.007e-01         68    2.752   9.127e+00   3.317e+00   1.169e+03   4.249e+02
+  dgemm_kokkos_kernels        4096   4.027e-01         14    2.066   7.516e+00   3.637e+00   1.925e+03   9.315e+02
+  dgemm_kokkos_kernels        8192   1.611e+00          4    4.026   8.590e+00   2.134e+00   4.399e+03   1.093e+03
+  dgemm_kokkos_kernels       16384   6.442e+00          2    8.532   1.718e+01   2.013e+00   1.759e+04   2.062e+03
+
+
+Job end: Tue  6 Jan 22:01:10 CET 2026

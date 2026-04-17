@@ -1,0 +1,10 @@
+                kernel        size        wset      niter   timing          gb         gbs       gflop      gflops
+  dgemv_kokkos_kernels         128   1.331e-04      48592    1.665   6.469e+00   3.884e+00   1.605e+00   9.636e-01
+  dgemv_kokkos_kernels         256   5.284e-04      56292    2.040   2.974e+01   1.458e+01   7.407e+00   3.631e+00
+  dgemv_kokkos_kernels         512   2.105e-03      47116    1.983   9.920e+01   5.003e+01   2.475e+01   1.248e+01
+  dgemv_kokkos_kernels        1024   8.405e-03      47227    2.035   3.969e+02   1.951e+02   9.914e+01   4.872e+01
+  dgemv_kokkos_kernels        2048   3.359e-02      40652    2.037   1.365e+03   6.703e+02   3.412e+02   1.675e+02
+  dgemv_kokkos_kernels        4096   1.343e-01      16049    1.556   2.155e+03   1.385e+03   5.386e+02   3.461e+02
+  dgemv_kokkos_kernels        8192   5.370e-01       5241    1.612   2.814e+03   1.746e+03   7.035e+02   4.364e+02
+  dgemv_kokkos_kernels       16384   2.148e+00        290    2.010   6.228e+02   3.099e+02   1.557e+02   7.748e+01
+  dgemv_kokkos_kernels       32768   8.590e+00         74    2.029   6.357e+02   3.133e+02   1.589e+02   7.832e+01

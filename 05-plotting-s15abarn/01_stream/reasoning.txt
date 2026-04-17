@@ -1,0 +1,6 @@
+- Scaling Choices: A log-log scale is used for this plot. The x-axis (Working Set Size) spans several orders of magnitude, and a log scale is essential to view the entire range clearly. The y-axis (Bandwidth) also benefits from a log scale to better visualize the performance drop-off as the data size exceeds different cache levels.
+
+- Style Choices:
+  - Each of the four kernels is plotted with a different color for easy identification, specified in the legend.
+  - Lines with markers are used to show the continuous trend while also indicating the exact points where measurements were taken.
+  - Vertical dashed lines are added to explicitly mark the boundaries of the L1, L2, and L3 caches of the JURECA compute nodes. This is critical, as requested, to correlate the performance changes with the memory hierarchy.

@@ -1,0 +1,25 @@
+a) Theoretical peak FP64 performance on a single high-priority core (Max Turbo):
+
+The formula is: GFLOP/s = Frequency × Cores × VectorWidth × FMAs/core × FLOPs/FMA
+
+Factors:
+- Maximum Turbo Frequency: 3.8 GHz
+- Number of Cores: 1 (as per the question)
+- FP64 elements per vector (AVX-512): 8
+- FMA units per core: 2
+- FLOPs per FMA instruction: 2
+
+Calculation: 3.8 * 1 * 8 * 2 * 2 = 121.6 GFLOP/s
+
+b) Theoretical peak all-core FP64 performance (Base Frequency):
+
+The formula is the same, but with all cores and the base frequency.
+
+Factors:
+- Base Frequency: 2.1 GHz
+- Number of Cores: 48
+- FP64 elements per vector (AVX-512): 8
+- FMA units per core: 2
+- FLOPs per FMA instruction: 2
+
+Calculation: 2.1 * 48 * 8 * 2 * 2 = 3225.6 GFLOP/s

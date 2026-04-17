@@ -1,0 +1,78 @@
+name: Autograding Tests
+'on': [push]
+permissions:
+  checks: write
+  actions: read
+  contents: read
+jobs:
+  run-autograding-tests:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-classroom[bot]'
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    - name: c-04-sync
+      id: c-04-sync
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-04-sync
+        setup-command: ''
+        command: md5sum 04_sync/test.txt | grep -v 1f4b875b283251e9145343328d2e6fe2 
+        timeout: 1
+        max-score: 1
+    - name: c-10-jobscript
+      id: c-10-jobscript
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-10-jobscript
+        setup-command: ''
+        command: .github/check_10_jobscript.sh 10_jobscript
+        timeout: 1
+        max-score: 3
+    - name: c-13-lstopo
+      id: c-13-lstopo
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-13-lstopo
+        setup-command: ''
+        command: file 13_lstopo//jureca_dc_cpu_topo.svg | grep SVG
+        timeout: 1
+        max-score: 1
+    - name: c-15-attach-answers
+      id: c-15-attach-answers
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-15-attach-answers
+        setup-command: ''
+        command: md5sum 15_attach/answers.txt | grep -v 8ed4357bb9f8e8b2ae0b33fbb397f2ff
+        timeout: 1
+        max-score: 3
+    - name: c-15-attach-jobscript
+      id: c-15-attach-jobscript
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-15-attach-jobscript
+        setup-command: ''
+        command: ls 15_attach/jobscript/job_n4_t16_tpc1.sh
+        timeout: 1
+        max-score: 1
+    - name: c-15-attach-logs
+      id: c-15-attach-logs
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-15-attach-logs
+        setup-command: ''
+        command: test $(ls 15_attach/jobscript/logs/*.log | wc | awk '{print $1}') -ge 10
+        timeout: 1
+        max-score: 1
+    - name: Autograding Reporter
+      uses: classroom-resources/autograding-grading-reporter@v1
+      env:
+        C-04-SYNC_RESULTS: "${{steps.c-04-sync.outputs.result}}"
+        C-10-JOBSCRIPT_RESULTS: "${{steps.c-10-jobscript.outputs.result}}"
+        C-13-LSTOPO_RESULTS: "${{steps.c-13-lstopo.outputs.result}}"
+        C-15-ATTACH-ANSWERS_RESULTS: "${{steps.c-15-attach-answers.outputs.result}}"
+        C-15-ATTACH-JOBSCRIPT_RESULTS: "${{steps.c-15-attach-jobscript.outputs.result}}"
+        C-15-ATTACH-LOGS_RESULTS: "${{steps.c-15-attach-logs.outputs.result}}"
+      with:
+        runners: c-04-sync,c-10-jobscript,c-13-lstopo,c-15-attach-answers,c-15-attach-jobscript,c-15-attach-logs

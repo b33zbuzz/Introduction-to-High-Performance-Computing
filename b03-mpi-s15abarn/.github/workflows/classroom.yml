@@ -1,0 +1,199 @@
+name: Autograding Tests
+'on':
+- workflow_dispatch
+- repository_dispatch
+- push
+permissions:
+  checks: write
+  actions: read
+  contents: read
+jobs:
+  run-autograding-tests:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-classroom[bot]'
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    - name: compile and run 3_1_a
+      id: compile-and-run-3_1_a
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: compile and run 3_1_a
+        setup-command: ".github/setup.sh"
+        command: ".github/compile.sh 3_1_a && mpirun -np 16 --oversubscribe bin/3_1_a"
+        input: ''
+        expected-output: This is rank id 3. The total number of MPI ranks is 16.
+        comparison-method: contains
+        timeout: 10
+        max-score: 1
+    - name: compile and run 3_1_b
+      id: compile-and-run-3_1_b
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: compile and run 3_1_b
+        setup-command: ''
+        command: ".github/compile.sh 3_1_b && mpirun -np 12 --oversubscribe bin/3_1_b"
+        input: ''
+        expected-output: Rank 0 sent 0 to rank 1 and received 121 from rank 11
+        comparison-method: contains
+        timeout: 10
+        max-score: 1
+    - name: compile and run 3_1_c
+      id: compile-and-run-3_1_c
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: compile and run 3_1_c
+        setup-command: ''
+        command: ".github/compile.sh 3_1_c && mpirun -np 7 --oversubscribe bin/3_1_c"
+        input: ''
+        expected-output: Rank 6 sent 66 to rank 0 and received 55 from rank 5
+        comparison-method: contains
+        timeout: 10
+        max-score: 1
+    - name: compile and run 3_1_d
+      id: compile-and-run-3_1_d
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: compile and run 3_1_d
+        setup-command: ''
+        command: ".github/compile.sh 3_1_d && mpirun -np 4 --oversubscribe bin/3_1_d"
+        input: ''
+        expected-output: Rank 2 sent 22 to rank 3 and received 11 from rank 1
+        comparison-method: contains
+        timeout: 10
+        max-score: 1
+    - name: comple and run 3_1_e
+      id: comple-and-run-3_1_e
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: comple and run 3_1_e
+        setup-command: ''
+        command: ".github/compile.sh 3_1_e && mpirun -np 8 --oversubscribe bin/3_1_e
+          16"
+        input: ''
+        expected-output: No mismatches.
+        comparison-method: contains
+        timeout: 10
+        max-score: 1
+    - name: compile and run 3_1_f
+      id: compile-and-run-3_1_f
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: compile and run 3_1_f
+        setup-command: ''
+        command: ".github/compile.sh 3_1_f && mpirun --oversubscribe -np 5 bin/3_1_f
+          25"
+        input: ''
+        expected-output: 'Rank 3: no mismatches'
+        comparison-method: contains
+        timeout: 10
+        max-score: 2
+    - name: compile and run 3_2_a
+      id: compile-and-run-3_2_a
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: compile and run 3_2_a
+        setup-command: ''
+        command: ".github/compile.sh 3_2_a && mpirun --oversubscribe -np 4 bin/3_2_a"
+        input: ''
+        expected-output: No mismatches.
+        comparison-method: contains
+        timeout: 10
+        max-score: 2
+    - name: compile and run 3_2_b
+      id: compile-and-run-3_2_b
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: compile and run 3_2_b
+        setup-command: ''
+        command: ".github/compile.sh 3_2_b && mpirun --oversubscribe -np 5 bin/3_2_b"
+        input: ''
+        expected-output: 'Rank 3: no mismatches'
+        comparison-method: contains
+        timeout: 10
+        max-score: 1
+    - name: compile and run 3_3_a
+      id: compile-and-run-3_3_a
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: compile and run 3_3_a
+        setup-command: ''
+        command: ".github/compile.sh 3_3_a && mpirun --oversubscribe -np 5 bin/3_3_a
+          25 "
+        input: ''
+        expected-output: 'Rank 3: no mismatches'
+        comparison-method: contains
+        timeout: 10
+        max-score: 2
+    - name: compile and run 3_3_b
+      id: compile-and-run-3_3_b
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: compile and run 3_3_b
+        setup-command: ''
+        command: ".github/compile.sh 3_3_b && mpirun --oversubscribe -np 5 bin/3_3_b
+          25"
+        input: ''
+        expected-output: 'Rank 3: no mismatches'
+        comparison-method: contains
+        timeout: 10
+        max-score: 3
+    - name: compile and run 3_3_c
+      id: compile-and-run-3_3_c
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: compile and run 3_3_c
+        setup-command: ''
+        command: ".github/compile.sh 3_3_c && mpirun --oversubscribe -np 9 bin/3_3_c
+          3"
+        input: ''
+        expected-output: Rank 7 (world) has rank 1 in its color_comm (color 2), which
+          has size 3
+        comparison-method: contains
+        timeout: 10
+        max-score: 1
+    - name: compile and run 3_3_d
+      id: compile-and-run-3_3_d
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: compile and run 3_3_d
+        setup-command: ''
+        command: ".github/compile.sh 3_3_d && mpirun --oversubscribe -np 9 bin/3_3_d
+          3"
+        input: ''
+        expected-output: "(  3 [ 1, 0] [ 0, 1])  (  4 [ 1, 1] [ 1, 1])  (  5 [ 1,
+          2] [ 2, 1])"
+        comparison-method: contains
+        timeout: 10
+        max-score: 1
+    - name: compile and run 3_3_e
+      id: compile-and-run-3_3_e
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: compile and run 3_3_e
+        setup-command: ''
+        command: ".github/compile.sh 3_3_e && mpirun --oversubscribe -np 9 bin/3_3_e
+          15 3"
+        input: ''
+        expected-output: 'Rank 5: no mismatches'
+        comparison-method: contains
+        timeout: 10
+        max-score: 4
+    - name: Autograding Reporter
+      uses: classroom-resources/autograding-grading-reporter@v1
+      env:
+        COMPILE-AND-RUN-3_1_A_RESULTS: "${{steps.compile-and-run-3_1_a.outputs.result}}"
+        COMPILE-AND-RUN-3_1_B_RESULTS: "${{steps.compile-and-run-3_1_b.outputs.result}}"
+        COMPILE-AND-RUN-3_1_C_RESULTS: "${{steps.compile-and-run-3_1_c.outputs.result}}"
+        COMPILE-AND-RUN-3_1_D_RESULTS: "${{steps.compile-and-run-3_1_d.outputs.result}}"
+        COMPLE-AND-RUN-3_1_E_RESULTS: "${{steps.comple-and-run-3_1_e.outputs.result}}"
+        COMPILE-AND-RUN-3_1_F_RESULTS: "${{steps.compile-and-run-3_1_f.outputs.result}}"
+        COMPILE-AND-RUN-3_2_A_RESULTS: "${{steps.compile-and-run-3_2_a.outputs.result}}"
+        COMPILE-AND-RUN-3_2_B_RESULTS: "${{steps.compile-and-run-3_2_b.outputs.result}}"
+        COMPILE-AND-RUN-3_3_A_RESULTS: "${{steps.compile-and-run-3_3_a.outputs.result}}"
+        COMPILE-AND-RUN-3_3_B_RESULTS: "${{steps.compile-and-run-3_3_b.outputs.result}}"
+        COMPILE-AND-RUN-3_3_C_RESULTS: "${{steps.compile-and-run-3_3_c.outputs.result}}"
+        COMPILE-AND-RUN-3_3_D_RESULTS: "${{steps.compile-and-run-3_3_d.outputs.result}}"
+        COMPILE-AND-RUN-3_3_E_RESULTS: "${{steps.compile-and-run-3_3_e.outputs.result}}"
+      with:
+        runners: compile-and-run-3_1_a,compile-and-run-3_1_b,compile-and-run-3_1_c,compile-and-run-3_1_d,comple-and-run-3_1_e,compile-and-run-3_1_f,compile-and-run-3_2_a,compile-and-run-3_2_b,compile-and-run-3_3_a,compile-and-run-3_3_b,compile-and-run-3_3_c,compile-and-run-3_3_d,compile-and-run-3_3_e

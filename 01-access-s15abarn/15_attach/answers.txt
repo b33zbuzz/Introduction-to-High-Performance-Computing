@@ -1,0 +1,4 @@
+a) For job_n8_t32_tpc2, all hardware threads are busy (cores 0-127 and secondary threads 128-255).
+b) For job_n8_t16_tpc1_none, the busy cores are not fixed; they jump around. This is inefficient, hurts cache performance, and degrades overall speed.
+c) For oversubscribe, all cores are at 100%, but the program is extremely slow. This is due to high context-switching overhead as the OS juggles too many threads.
+d) For job_n4_t16_tpc1, the first 64 cores (0-63) are busy. The remaining cores are idle.

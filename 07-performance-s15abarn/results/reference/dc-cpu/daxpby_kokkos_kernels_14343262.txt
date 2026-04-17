@@ -1,0 +1,11 @@
+                kernel        size        wset      niter   timing          gb         gbs       gflop      gflops
+ daxpby_kokkos_kernels         512   1.229e-05      36478    1.223   4.482e-01   3.664e-01   5.603e-02   4.580e-02
+ daxpby_kokkos_kernels        8192   1.966e-04      48416    1.640   9.519e+00   5.804e+00   1.190e+00   7.255e-01
+ daxpby_kokkos_kernels       65536   1.573e-03      36875    1.304   5.800e+01   4.448e+01   7.250e+00   5.561e+00
+ daxpby_kokkos_kernels      524288   1.258e-02      57973    2.032   7.295e+02   3.589e+02   9.118e+01   4.487e+01
+ daxpby_kokkos_kernels     2097152   5.033e-02      49778    2.041   2.505e+03   1.228e+03   3.132e+02   1.535e+02
+ daxpby_kokkos_kernels     8388608   2.013e-01      18825    1.399   3.790e+03   2.710e+03   4.737e+02   3.387e+02
+ daxpby_kokkos_kernels    33554432   8.053e-01       5692    1.049   4.584e+03   4.370e+03   5.730e+02   5.463e+02
+ daxpby_kokkos_kernels   134217728   3.221e+00        193    2.017   6.217e+02   3.083e+02   7.771e+01   3.853e+01
+ daxpby_kokkos_kernels   536870912   1.288e+01         50    2.075   6.442e+02   3.105e+02   8.053e+01   3.881e+01
+ daxpby_kokkos_kernels  1073741824   2.577e+01         26    2.156   6.700e+02   3.108e+02   8.375e+01   3.885e+01

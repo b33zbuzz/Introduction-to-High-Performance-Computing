@@ -1,0 +1,84 @@
+name: Autograding Tests
+'on': [push]
+permissions:
+  checks: write
+  actions: read
+  contents: read
+jobs:
+  run-autograding-tests:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-classroom[bot]'
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    - name: c-01-theory
+      id: c-01-theory
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-01-theory
+        setup-command: ''
+        command: 
+          md5sum results/answers_7_1.txt | grep -v a771fd608079b6bf2a7cc808bdb5345a
+        timeout: 1
+        max-score: 3
+    - name: c-02-roofline-epyc7742
+      id: c-02-roofline-epyc7742
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-02-roofline-epyc7742
+        setup-command: ''
+        command: 
+          ls results/roofline_epyc7742.pdf
+        timeout: 1
+        max-score: 4
+    - name: c-02-roofline-a100
+      id: c-02-roofline-a100
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-02-roofline-a100
+        setup-command: ''
+        command: 
+          ls results/roofline_a100.pdf
+        timeout: 1
+        max-score: 3
+    - name: c-03-roofline-kernels-epyc7742
+      id: c-03-roofline-kernels-epyc7742
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-03-roofline-kernels-epyc7742
+        setup-command: ''
+        command: 
+          test $(ls results/roofline_kernels_epyc7742*.pdf | wc | awk '{print $1}') -ge 1
+        timeout: 1
+        max-score: 3
+    - name: c-03-roofline-kernels-a100
+      id: c-03-roofline-kernels-a100
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-03-roofline-kernels-a100
+        setup-command: ''
+        command: 
+          test $(ls results/roofline_kernels_a100*.pdf | wc | awk '{print $1}') -ge 1
+        timeout: 1
+        max-score: 3
+    - name: c-03-answers
+      id: c-03-answers
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-03-answers
+        setup-command: ''
+        command: 
+          md5sum results/answers_7_3.txt | grep -v 6b8e7bb6512048a0b0346c058b4d1b33
+        timeout: 1
+        max-score: 7
+    - name: Autograding Reporter
+      uses: classroom-resources/autograding-grading-reporter@v1
+      env:
+        C-01-THEORY_RESULTS: "${{steps.c-01-theory.outputs.result}}"
+        C-02-ROOFLINE-EPYC7742_RESULTS: "${{steps.c-02-roofline-epyc7742.outputs.result}}"
+        C-02-ROOFLINE-A100_RESULTS: "${{steps.c-02-roofline-a100.outputs.result}}"
+        C-03-ROOFLINE-KERNELS-EPYC7742_RESULTS: "${{steps.c-03-roofline-kernels-epyc7742.outputs.result}}"
+        C-03-ROOFLINE-KERNELS-A100_RESULTS: "${{steps.c-03-roofline-kernels-a100.outputs.result}}"
+        C-03-ANSWERS_RESULTS: "${{steps.c-03-answers.outputs.result}}"
+      with:
+        runners: c-01-theory,c-02-roofline-epyc7742,c-02-roofline-a100,c-03-roofline-kernels-epyc7742,c-03-roofline-kernels-a100,c-03-answers

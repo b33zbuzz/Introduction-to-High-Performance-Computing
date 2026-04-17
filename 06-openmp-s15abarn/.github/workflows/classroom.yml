@@ -1,0 +1,202 @@
+name: Autograding Tests
+'on': [push]
+permissions:
+  checks: write
+  actions: read
+  contents: read
+jobs:
+  run-autograding-tests:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-classroom[bot]'
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    - name: build 02_first_touch
+      run: |
+        cd 02_first_touch &&
+        cmake -B build_gh -DCMAKE_BUILD_TYPE=release -DCMAKE_CXX_FLAGS="-march=native -mtune=native -O3" &&
+        VERBOSE=1 cmake --build build_gh --config release --parallel
+    - name: c-02-plain
+      id: c-02-plain
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-02-plain
+        setup-command: ''
+        command: |
+          OMP_NUM_THREADS=16 ./02_first_touch/build_gh/tests/test_vec_add &&
+          test $(ls 02_first_touch/results/data/nt*_vec_add_plain.txt | wc | awk '{print $1}') -ge 19 &&
+          test $(ls 02_first_touch/jobscript/logs/*.02_first_touch_vec_add_parallel_plain.*.log | wc | awk '{print $1}') -ge 2
+        timeout: 1
+        max-score: 1
+    - name: c-02-plain-nt1
+      id: c-02-plain-nt1
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-02-plain-nt1
+        setup-command: ''
+        command: |
+          ls 02_first_touch/results/vec_add_nt1_plain.pdf &&
+          md5sum 02_first_touch/results/answers.txt | grep -v 90229847de295a3ff6c01d3bb517becd
+        timeout: 1
+        max-score: 2
+    - name: c-02-plain-cd
+      id: c-02-plain-cd
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-02-plain-cd
+        setup-command: ''
+        command: |
+          test $(ls 02_first_touch/results/vec_add_plain*pdf | wc | awk '{print $1}') -ge 1 &&
+          test $(ls 02_first_touch/results/plot* | wc | awk '{print $1}') -ge 1 &&
+          md5sum 02_first_touch/results/answers.txt | grep -v 90229847de295a3ff6c01d3bb517becd
+        timeout: 1
+        max-score: 4
+    - name: c-02-ft-data
+      id: c-02-ft-data
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-02-ft-data
+        setup-command: ''
+        command: |
+          test $(ls 02_first_touch/results/data/nt*_vec_add_first_touch.txt | wc | awk '{print $1}') -ge 18 &&
+          test $(ls 02_first_touch/jobscript/logs/*.02_first_touch_vec_add_parallel_first_touch.*.log | wc | awk '{print $1}') -ge 2
+        timeout: 1
+        max-score: 1
+    - name: c-02-ft-analysis
+      id: c-02-ft-analysis
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-02-ft-analysis
+        setup-command: ''
+        command: |
+          test $(ls 02_first_touch/results/vec_add_first_touch*pdf | wc | awk '{print $1}') -ge 1 &&
+          test $(ls 02_first_touch/results/vec_add_first_touch_speedup*pdf | wc | awk '{print $1}') -ge 1 &&
+          test $(ls 02_first_touch/results/plot* | wc | awk '{print $1}') -ge 1 &&
+          md5sum 02_first_touch/results/answers.txt | grep -v 90229847de295a3ff6c01d3bb517becd
+        timeout: 1
+        max-score: 3
+    - name: c-02-coarse-data
+      id: c-02-coarse-data
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-02-coarse-data
+        setup-command: ''
+        command: |
+          OMP_NUM_THREADS=16 ./02_first_touch/build_gh/tests/test_vec_add_coarse &&
+          test $(ls 02_first_touch/results/data/nt*_vec_add_coarse.txt | wc | awk '{print $1}') -ge 18 &&
+          test $(ls 02_first_touch/jobscript/logs/*.02_first_touch_vec_add_parallel_coarse.*.log | wc | awk '{print $1}') -ge 2
+        timeout: 1
+        max-score: 1
+    - name: c-02-coarse-analysis
+      id: c-02-coarse-analysis
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-02-coarse-analysis
+        setup-command: ''
+        command: |
+          test $(ls 02_first_touch/results/vec_add_coarse*pdf | wc | awk '{print $1}') -ge 1 &&
+          test $(ls 02_first_touch/results/vec_add_coarse_speedup*pdf | wc | awk '{print $1}') -ge 1 &&
+          test $(ls 02_first_touch/results/plot* | wc | awk '{print $1}') -ge 1 &&
+          md5sum 02_first_touch/results/answers.txt | grep -v 90229847de295a3ff6c01d3bb517becd
+        timeout: 1
+        max-score: 3
+    - name: build 03_stream_parallel
+      run: |
+        cd 03_stream_parallel &&
+        cmake -B build_gh -DCMAKE_BUILD_TYPE=release -DCMAKE_CXX_FLAGS="-march=native -mtune=native -O3" &&
+        VERBOSE=1 cmake --build build_gh --config release --parallel
+    - name: c-03-stream-data
+      id: c-03-stream-data
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-03-stream-data
+        setup-command: ''
+        command: |
+          OMP_NUM_THREADS=16 ./03_stream_parallel/build_gh/tests/test_copy &&
+          OMP_NUM_THREADS=16 ./03_stream_parallel/build_gh/tests/test_scale &&
+          OMP_NUM_THREADS=16 ./03_stream_parallel/build_gh/tests/test_add &&
+          OMP_NUM_THREADS=16 ./03_stream_parallel/build_gh/tests/test_triad &&
+          test $(ls 03_stream_parallel/results/data/copy_nt*_*.txt | wc | awk '{print $1}') -ge 18 &&
+          test $(ls 03_stream_parallel/results/data/scale_nt*_*.txt | wc | awk '{print $1}') -ge 18 &&
+          test $(ls 03_stream_parallel/results/data/add_nt*_*.txt | wc | awk '{print $1}') -ge 18 &&
+          test $(ls 03_stream_parallel/results/data/triad_nt*_*.txt | wc | awk '{print $1}') -ge 18 &&
+          test $(ls 03_stream_parallel/jobscript/logs/*.03_stream_parallel.*.log | wc | awk '{print $1}') -ge 2
+        timeout: 1
+        max-score: 1
+    - name: c-03-stream-analysis
+      id: c-03-stream-analysis
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-03-stream-analysis
+        setup-command: ''
+        command: |
+          test $(ls 03_stream_parallel/results/stream_parallel*pdf | wc | awk '{print $1}') -ge 1 &&
+          test $(ls 03_stream_parallel/results/plot* | wc | awk '{print $1}') -ge 1 &&
+          md5sum 03_stream_parallel/results/answers.txt | grep -v e9b8e665467e0117947267e406338ea4
+        timeout: 1
+        max-score: 3
+    - name: build 04_reductions
+      run: |
+        cd 04_reductions &&
+        cmake -B build_gh -DCMAKE_BUILD_TYPE=release -DCMAKE_CXX_FLAGS="-march=native -mtune=native -O3" &&
+        VERBOSE=1 cmake --build build_gh --config release --parallel
+    - name: c-04-critical
+      id: c-04-critical
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-04-critical
+        setup-command: ''
+        command: |
+          grep "omp critical" 04_reductions/src/vector_sqnorm.cpp &&
+          OMP_NUM_THREADS=16 ./04_reductions/build_gh/tests/test_sqnorm_critical 
+        timeout: 1
+        max-score: 1
+    - name: c-04-atomic
+      id: c-04-atomic
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-04-atomic
+        setup-command: ''
+        command: |
+          grep "omp atomic" 04_reductions/src/vector_sqnorm.cpp &&
+          OMP_NUM_THREADS=16 ./04_reductions/build_gh/tests/test_sqnorm_atomic
+        timeout: 1
+        max-score: 1
+    - name: c-04-reduction
+      id: c-04-reduction
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-04-reduction
+        setup-command: ''
+        command: |
+          grep parallel 04_reductions/src/vector_sqnorm.cpp | grep "reduction(" &&
+          OMP_NUM_THREADS=16 ./04_reductions/build_gh/tests/test_sqnorm_reduction
+        timeout: 1
+        max-score: 1
+    - name: c-04-analysis
+      id: c-04-analysis
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-04-analysis
+        setup-command: ''
+        command: md5sum 04_reductions/results/answers.txt | grep -v 254fbabf8909212ff29e53d07e58079a
+        timeout: 1
+        max-score: 5
+    - name: Autograding Reporter
+      uses: classroom-resources/autograding-grading-reporter@v1
+      env:
+        C-02-PLAIN_RESULTS: "${{steps.c-02-plain.outputs.result}}"
+        C-02-PLAIN-NT1_RESULTS: "${{steps.c-02-plain-nt1.outputs.result}}"
+        C-02-PLAIN-CD_RESULTS: "${{steps.c-02-plain-cd.outputs.result}}"
+        C-02-FT-DATA_RESULTS: "${{steps.c-02-ft-data.outputs.result}}"
+        C-02-FT-ANALYSIS_RESULTS: "${{steps.c-02-ft-analysis.outputs.result}}"
+        C-02-COARSE-DATA_RESULTS: "${{steps.c-02-coarse-data.outputs.result}}"
+        C-02-COARSE-ANALYSIS_RESULTS: "${{steps.c-02-coarse-analysis.outputs.result}}"
+        C-03-STREAM-DATA_RESULTS: "${{steps.c-03-stream-data.outputs.result}}"
+        C-03-STREAM-ANALYSIS_RESULTS: "${{steps.c-03-stream-analysis.outputs.result}}"
+        C-04-CRITICAL_RESULTS: "${{steps.c-04-critical.outputs.result}}"
+        C-04-ATOMIC_RESULTS: "${{steps.c-04-atomic.outputs.result}}"
+        C-04-REDUCTION_RESULTS: "${{steps.c-04-reduction.outputs.result}}"
+        C-04-ANALYSIS_RESULTS: "${{steps.c-04-analysis.outputs.result}}"
+      with:
+        runners: c-02-plain,c-02-plain-nt1,c-02-plain-cd,c-02-ft-data,c-02-ft-analysis,c-02-coarse-data,c-02-coarse-analysis,c-03-stream-data,c-03-stream-analysis,c-04-critical,c-04-atomic,c-04-reduction,c-04-analysis

@@ -1,0 +1,154 @@
+name: Autograding Tests
+'on': [push]
+permissions:
+  checks: write
+  actions: read
+  contents: read
+jobs:
+  run-autograding-tests:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-classroom[bot]'
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    - name: c-01-peak
+      id: c-01-peak
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-01-peak
+        setup-command: ''
+        command: md5sum 01_peak/answers.txt | grep -v ed6a3805c9a7243100f1940531f8b389
+        timeout: 1
+        max-score: 5
+    - name: build 02_vec_add
+      run: | 
+        cd 02_vec_add &&
+        cmake -B build_gh -DCMAKE_BUILD_TYPE=release -DCMAKE_CXX_FLAGS="-march=native -mtune=native -O3" &&
+        VERBOSE=1 cmake --build build_gh --config release
+    - name: c-02-vec-add-impl
+      id: c-02-vec-add-impl
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-02-vec-add-impl
+        setup-command: ''
+        command: 02_vec_add/build_gh/tests/test_vec_add
+        timeout: 1
+        max-score: 1
+    - name: c-02-vec-add-asm
+      id: c-02-vec-add-asm
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-02-vec-add-asm
+        setup-command: ''
+        command: test $(ls 02_vec_add/results/asm_opt?.txt | wc | awk '{print $1}') -eq 4
+        timeout: 1
+        max-score: 1
+    - name: c-02-vec-add-answers
+      id: c-02-vec-add-answers
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-02-vec-add-answers
+        setup-command: ''
+        command: md5sum 02_vec_add/results/answers.txt | grep -v 422cb49d9182e2d8984e077549a74461
+        timeout: 1
+        max-score: 5
+    - name: c-02-vec-add-job
+      id: c-02-vec-add-job
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-02-vec-add-job
+        setup-command: ''
+        command: |
+          md5sum 02_vec_add/jobscript/job_all.sh | grep -v dc083cab7b99dd7b3b0ca49e6e07a48e &&
+          test $(ls 02_vec_add/results/output_opt?.txt | wc | awk '{print $1}') -eq 4 &&
+          test $(ls 02_vec_add/jobscript/logs | wc | awk '{print $1}') -ge 2
+        timeout: 1
+        max-score: 1
+    - name: c-02-vec-add-likwid-job
+      id: c-02-vec-add-likwid-job
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-02-vec-add-likwid-job
+        setup-command: ''
+        command: |
+          md5sum 02_vec_add/jobscript/job_all_likwid.sh | grep -v fef87ddaa95baeb3a5576893e373ecfb &&
+          test $(ls 02_vec_add/results/output_likwid_opt?.txt | wc | awk '{print $1}') -eq 4 &&
+          test $(ls 02_vec_add/jobscript/logs | wc | awk '{print $1}') -ge 4
+        timeout: 1
+        max-score: 1
+    - name: build 03_sqmm
+      run: | 
+        cd 03_sqmm &&
+        cmake -B build_gh -DCMAKE_BUILD_TYPE=release -DCMAKE_CXX_FLAGS="-march=native -mtune=native -O3" &&
+        VERBOSE=1 cmake --build build_gh --config release
+    - name: c-03-sqmm-impl
+      id: c-03-sqmm-impl
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-03-sqmm-impl
+        setup-command: ''
+        command: 03_sqmm/build_gh/tests/test_sqmm
+        timeout: 1
+        max-score: 1
+    - name: c-03-sqmm-ic-impl
+      id: c-03-sqmm-ic-impl
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-03-sqmm-ic-impl
+        setup-command: ''
+        command: 03_sqmm/build_gh/tests/test_sqmm_ic
+        timeout: 1
+        max-score: 2
+    - name: c-03-sqmm-vec-report
+      id: c-03-sqmm-vec-report
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-03-sqmm-vec-report
+        setup-command: ''
+        command: test $(ls 03_sqmm/results/vec_report_opt?.txt | wc | awk '{print $1}') -ge 2
+        timeout: 1
+        max-score: 1
+    - name: c-03-sqmm-asm
+      id: c-03-sqmm-asm
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-03-sqmm-asm
+        setup-command: ''
+        command: test $(ls 03_sqmm/results/asm_opt?.txt | wc | awk '{print $1}') -ge 2
+        timeout: 1
+        max-score: 1
+    - name: c-03-sqmm-output
+      id: c-03-sqmm-output
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-03-sqmm-output
+        setup-command: ''
+        command: test $(ls 03_sqmm/results/output_opt?_sqmm*.txt | wc | awk '{print $1}') -eq 8
+        timeout: 1
+        max-score: 1
+    - name: c-03-sqmm-answers
+      id: c-03-sqmm-answers
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-03-sqmm-answers
+        setup-command: ''
+        command: md5sum 03_sqmm/results/answers.txt | grep -v a50e7aa47056a2a2a831b99e4a97efe0
+        timeout: 1
+        max-score: 4
+    - name: Autograding Reporter
+      uses: classroom-resources/autograding-grading-reporter@v1
+      env:
+        C-01-PEAK_RESULTS: "${{steps.c-01-peak.outputs.result}}"
+        C-02-VEC-ADD-IMPL_RESULTS: "${{steps.c-02-vec-add-impl.outputs.result}}"
+        C-02-VEC-ADD-ASM_RESULTS: "${{steps.c-02-vec-add-asm.outputs.result}}"
+        C-02-VEC-ADD-JOB_RESULTS: "${{steps.c-02-vec-add-job.outputs.result}}"
+        C-02-VEC-ADD-LIKWID-JOB_RESULTS: "${{steps.c-02-vec-add-likwid-job.outputs.result}}"
+        C-02-VEC-ADD-ANSWERS_RESULTS: "${{steps.c-02-vec-add-answers.outputs.result}}"
+        C-03-SQMM-IMPL_RESULTS: "${{steps.c-03-sqmm-impl.outputs.result}}"
+        C-03-SQMM-IC-IMPL_RESULTS: "${{steps.c-03-sqmm-ic-impl.outputs.result}}"
+        C-03-SQMM-ASM_RESULTS: "${{steps.c-03-sqmm-asm.outputs.result}}"
+        C-03-SQMM-VEC-REPORT_RESULTS: "${{steps.c-03-sqmm-vec-report.outputs.result}}"
+        C-03-SQMM-OUTPUT_RESULTS: "${{steps.c-03-sqmm-output.outputs.result}}"
+        C-03-SQMM-ANSWERS_RESULTS: "${{steps.c-03-sqmm-answers.outputs.result}}"
+      with:
+        runners: c-01-peak,c-02-vec-add-impl,c-02-vec-add-asm,c-02-vec-add-job,c-02-vec-add-likwid-job,c-02-vec-add-answers,c-03-sqmm-impl,c-03-sqmm-ic-impl,c-03-sqmm-asm,c-03-sqmm-vec-report,c-03-sqmm-output,c-03-sqmm-answers

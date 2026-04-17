@@ -1,0 +1,60 @@
+Job start: Tue Jan 13 01:48:39 PM CET 2026
+
+
+2D jacobi on GPU using CUDA 
+
+Currently Loaded Modules:
+  1) Stages/2026    (S)   4) zlib/1.3.1     (H)   7) nvidia-compilers/25.9-CUDA-13 (g)  10) libpciaccess/0.18.1 (H)  13) libevent/2.1.12 (H)  16) PMIx/5.0.8                19) MPI-settings/UCX
+  2) CUDA/13        (g)   5) binutils/2.44  (H)   8) XZ/5.8.1                      (H)  11) hwloc/2.12.1        (g)  14) UCX-settings/RC      17) NCCL/default-CUDA-13 (g)  20) OpenMPI/5.0.8
+  3) GCCcore/14.3.0 (H)   6) numactl/2.0.19       9) libxml2/2.14.3                (H)  12) OpenSSL/3                15) UCX/default     (g)  18) UCC/default          (g)
+
+  Where:
+   H:  Hidden Module
+   S:  Module is Sticky, requires --force to unload or purge
+   g:  Built with GPU support
+
+ 
+
+/p/software/default/stages/2026/software/GCCcore/14.3.0/bin/gcc
+gcc (GCC) 14.3.0 
+
+Compiled with:  nvcc -O3 -arch=sm_80 src/jacobi_gpu_cuda.cu -o bin/jacobi_gpu_cuda.o
+SLURM_JOB_ID: 14357813
+Nodes: jrc0223 ntasks: 1
+--threads-per-core=1 --cpu-freq=22500000-22500000:performance bin/jacobi_gpu_cuda.o  {size_N}
+================================= 
+N   MLUPs/sec
+---------------
+120   3801.3804 -- (th_per_block 16 x 16; blocks 8 x 8) 
+144   5666.6222 -- (th_per_block 16 x 16; blocks 9 x 9) 
+173   9143.3348 -- (th_per_block 16 x 16; blocks 11 x 11) 
+208  13885.7480 -- (th_per_block 16 x 16; blocks 13 x 13) 
+250  14606.2394 -- (th_per_block 16 x 16; blocks 16 x 16) 
+300  22735.2982 -- (th_per_block 16 x 16; blocks 19 x 19) 
+360  35488.6830 -- (th_per_block 16 x 16; blocks 23 x 23) 
+432  48055.8907 -- (th_per_block 16 x 16; blocks 27 x 27) 
+518  46950.7536 -- (th_per_block 16 x 16; blocks 33 x 33) 
+622  57186.7495 -- (th_per_block 16 x 16; blocks 39 x 39) 
+746  73901.9813 -- (th_per_block 16 x 16; blocks 47 x 47) 
+895  78677.5559 -- (th_per_block 16 x 16; blocks 56 x 56) 
+1074  90754.7531 -- (th_per_block 16 x 16; blocks 68 x 68) 
+1289  90120.8951 -- (th_per_block 16 x 16; blocks 81 x 81) 
+1547  74070.2915 -- (th_per_block 16 x 16; blocks 97 x 97) 
+1856  75372.7556 -- (th_per_block 16 x 16; blocks 116 x 116) 
+2227  77456.9170 -- (th_per_block 16 x 16; blocks 140 x 140) 
+2672  78665.9652 -- (th_per_block 16 x 16; blocks 167 x 167) 
+3206  79962.2384 -- (th_per_block 16 x 16; blocks 201 x 201) 
+3847  80727.3354 -- (th_per_block 16 x 16; blocks 241 x 241) 
+4616  81157.8050 -- (th_per_block 16 x 16; blocks 289 x 289) 
+5539  81621.7718 -- (th_per_block 16 x 16; blocks 347 x 347) 
+6647  81840.0894 -- (th_per_block 16 x 16; blocks 416 x 416) 
+7976  81708.6167 -- (th_per_block 16 x 16; blocks 499 x 499) 
+9571  81945.7322 -- (th_per_block 16 x 16; blocks 599 x 599) 
+11485  82034.7728 -- (th_per_block 16 x 16; blocks 718 x 718) 
+13782  81481.6150 -- (th_per_block 16 x 16; blocks 862 x 862) 
+16538  82086.9891 -- (th_per_block 16 x 16; blocks 1034 x 1034) 
+19846  81013.9735 -- (th_per_block 16 x 16; blocks 1241 x 1241) 
+23815  81308.3303 -- (th_per_block 16 x 16; blocks 1489 x 1489) 
+ 
+Job end: Tue Jan 13 01:51:45 PM CET 2026
+

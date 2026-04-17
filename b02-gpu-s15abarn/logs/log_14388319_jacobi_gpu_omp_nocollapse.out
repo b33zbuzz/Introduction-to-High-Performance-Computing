@@ -1,0 +1,72 @@
+Job start: Fri Jan 23 10:13:13 AM CET 2026
+
+
+2D jacobi on GPU using OpenMP 
+
+Currently Loaded Modules:
+  1) Stages/2026      (S)  16) CUDA/13                       (g)
+  2) zlib/1.3.1       (H)  17) GCCcore/14.3.0                (H)
+  3) binutils/2.44    (H)  18) numactl/2.0.19
+  4) make/4.4.1            19) nvidia-compilers/25.9-CUDA-13 (g)
+  5) StdEnv/2026           20) libxml2/2.14.3                (H)
+  6) bzip2/1.0.8      (H)  21) libpciaccess/0.18.1           (H)
+  7) ncurses/6.5      (H)  22) hwloc/2.12.1                  (g)
+  8) libreadline/8.2  (H)  23) libevent/2.1.12               (H)
+  9) libtommath/1.3.0      24) UCX-settings/RC
+ 10) Tcl/9.0.1             25) UCX/default                   (g)
+ 11) SQLite/3.50.1    (H)  26) PMIx/5.0.8
+ 12) XZ/5.8.1         (H)  27) NCCL/default-CUDA-13          (g)
+ 13) libffi/3.5.1     (H)  28) UCC/default                   (g)
+ 14) OpenSSL/3             29) MPI-settings/UCX
+ 15) Python/3.13.5         30) OpenMPI/5.0.8
+
+  Where:
+   H:  Hidden Module
+   S:  Module is Sticky, requires --force to unload or purge
+   g:  Built with GPU support
+
+ 
+
+/p/software/default/stages/2026/software/GCCcore/14.3.0/bin/gcc
+gcc (GCC) 14.3.0 
+
+Compiled with:  nvc++ -mp=gpu -O3 src/jacobi_gpu_omp_nocollapse.c -o bin/jacobi_gpu_omp_nocollapse.o
+SLURM_JOB_ID: 14388319
+Nodes: jrc0319 ntasks: 1
+--threads-per-core=1 --cpu-freq=22500000-22500000:performance bin/jacobi_gpu_omp_nocollapse.o  {size_N}
+================================= 
+N   MLUPs/sec
+---------------
+120    172.6042
+144    142.7326
+173    456.5139
+208    159.1687
+250    475.3267
+300    484.9415
+360    432.7160
+432    357.1118
+518   1011.9995
+622   1053.1906
+746   1369.2981
+895   1932.7644
+1074   2079.3124
+1289   2445.0419
+1547   2384.6667
+1856   1493.8722
+2227   3355.1598
+2672   2140.8012
+3206   4981.5850
+3847   5574.6150
+4616   5379.4052
+5539   7852.1609
+6647   9133.1205
+7976   9362.0392
+9571  12022.1052
+11485  13490.6794
+13782  15271.0984
+16538  16197.6450
+19846  16330.7546
+23815  15404.2320
+ 
+Job end: Fri Jan 23 10:16:25 AM CET 2026
+

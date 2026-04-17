@@ -1,0 +1,14 @@
+c) Observations about the DAXPY kernel variants:
+DAXPY has a very low, constant Arithmetic Intensity (AI) of 0.125, placing it firmly in the memory-bound region on both architectures.
+- On EPYC: The points form a vertical line at AI=0.125. For large problem sizes that don't fit in cache, performance is limited by the DRAM bandwidth roof. The performance of ~40 GFLOP/s is far below the machine's peak of 4608 GFLOP/s.
+- On A100: The story is the same, but the numbers are much higher. The points sit on the HBM bandwidth roof, achieving hundreds of GFLOP/s. This is a classic demonstration that for memory-bound kernels, a high-bandwidth architecture like a GPU is vastly superior.
+
+d) Observations about the DGEMV kernel variants:
+DGEMV also has a low, constant AI (0.25), making it memory-bound.
+- On EPYC: The points form a vertical line at AI=0.25. Performance is again limited by the memory hierarchy, settling on the DRAM roof for large sizes (~80 GFLOP/s).
+- On A100: Performance is again dictated by the HBM bandwidth roof, achieving significantly higher performance than the CPU. On both platforms, the optimized Kokkos variant achieves slightly better performance than the naive implementation, likely due to better cache management.
+
+e) Observations about the DGEMM kernel variants:
+DGEMM is the most interesting case, as its AI (n/16) increases with problem size 'n'. This allows it to transition from memory-bound to compute-bound.
+- On EPYC: The 'naive' and 'md' variants show poor performance; their points stay low and never escape the memory-bound region. In contrast, the 'loop_interchange' and especially the 'kokkos' variants effectively "climb" the roofline. As 'n' increases, their points move from left to right, first hitting the L2 roof, then the L3 roof, then the DRAM roof. For the largest sizes, the Kokkos variant's AI exceeds the DRAM ridge point (~11.25) and its performance "turns the corner," becoming limited by the horizontal Peak FP64 roof. This is a perfect example of a well-optimized kernel becoming compute-bound.
+- On A100: The trend is even more pronounced. The Kokkos variant quickly climbs the HBM bandwidth slope and, for large 'n', hits the horizontal "Peak FP64 Regular" roof, achieving thousands of GFLOP/s. This demonstrates the immense computational power of the GPU for high-AI kernels. The naive variants again perform poorly. It is also clear that no variant approaches the "Tensor Core" roofline, as they are not programmed to use those specialized hardware units.

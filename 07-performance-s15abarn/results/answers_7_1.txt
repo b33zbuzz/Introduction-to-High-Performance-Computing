@@ -1,0 +1,52 @@
+a) Asymptotic arithmetic intensity of DGEMV (Double-precision General Matrix Vector multiplication) (y = α*A*x + β*y):
+
+- Floating-Point Operations (FLOPs):
+  - A*x part: n rows * (n muls + (n-1) adds) ≈ 2n^2 FLOPs
+  - α*(A*x) part: n multiplications
+  - β*y part: n multiplications
+  - ... + β*y part: n additions
+  
+  Total FLOPs = 2n^2 + 3n
+  As n -> infinity, the dominant term is 2n^2.
+
+- Memory Access (Bytes):
+  In the asymptotic case (large n, ignoring cache), we have:
+  - Read matrix A: n^2 elements
+  - Read scalars α and β: 2 elements
+  - Read vector x: n elements
+  - Read vector y: n elements
+  - Write vector y: n elements
+  Total elements moved = n^2 + 3n +2
+  Total bytes moved = (n^2 + 3n + 2) * 8 bytes/element
+  An n -> infinity, the dominant term is 8n^2.
+
+- Arithmetic Intensity (AI):
+  AI = FLOPs / Bytes = 2n^2 / 8n^2
+  AI ≈ 2n^2 / 8n^2 = 2/8 = 1/4 flop/byte.
+
+b) Asymptotic arithmetic intensity of DGEMM (Double-precision Matrix-Matrix multiplication) (C = α*A*B + β*C):
+
+- Floating-Point Operations (FLOPs):
+  To calculate one element of the output matrix C, we perform a dot product of a row of A with a column of B. This is ~2n FLOPs. We do this for all n^2 elements of C.
+  - A*B part: 2n FLOPs per element x n^2 elements = 2n^3 FLOPs
+  - α*(A*B) part: n^2 multiplications
+  - β*C part: n^2 multiplications
+  - ... + β*C part: n^2 additions
+  Total FLOPs = 2n^3 + 3n^2
+  As n -> infinity, the dominant term is 2n^3.
+
+- Memory Access (Bytes):
+  In the asymptotic case (assuming optimal caching where matrices are read only once):
+  - Read scalars α and β: 2 elements
+  - Read matrix A: n^2 elements
+  - Read matrix B: n^2 elements
+  - Read matrix C: n^2 elements
+  - Write matrix C: n^2 elements
+  Total elements moved = 4n^2 + 2
+  Total bytes moved = (4n^2 + 2) * 8 bytes/element
+  As n -> infinity, the dominant term is 32n^2.
+
+- Arithmetic Intensity (AI):
+  AI = FLOPs / Bytes ≈ 2n^3 / 32n^2 = 2n / 32 = n / 16 flops/byte.
+  Unlike DGEMV, the AI of DGEMM grows with the problem size 'n'.
+

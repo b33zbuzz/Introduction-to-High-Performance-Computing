@@ -1,0 +1,14 @@
+The removal of the collapse(2) clause significantly alters the parallel execution behavior and performance profile on both the CPU and the GPU.
+
+1. Observations on the CPU (No-Collapse)
+- Peak Performance: Interestingly, the peak performance (MLUP/s) reached higher values in the no-collapse version compared to the original runs. This is likely because, for very large N, the overhead of managing a massive 1D flattened loop (from collapse) might outweigh the benefit, whereas the standard nested loop allows for better cache line utilization or simpler branch prediction.
+- Significant Drop-off: The performance drop after crossing the Aggregate L3 Limits is more severe than in the collapsed version. Without collapse(2), the coarser work distribution among threads leads to poorer load balancing. Once the data must be fetched from RAM, this imbalance exacerbates the memory bandwidth bottleneck, causing a steeper decline in throughput compared to the more evenly distributed work in the collapsed runs.
+
+2. Observations on the GPU (No-Collapse)
+- Massive Performance Degradation: Overall performance is significantly worse compared to the collapsed version. Without collapse(2), the GPU only parallelizes the outer loop (N iterations), which does not provide enough work to saturate the thousands of cores available on the A100.
+- Instability: The performance is highly unstable for small problem sizes and immediately after the L2 cache limit (40 MiB). This "sawtooth" behavior indicates that the GPU is struggling with irregular thread occupancy and high latency, as it cannot hide memory access times effectively when only one loop dimension is parallelized.
+- Scaling Trend: Unlike the "collapsed" version which reached a near-constant plateau, the no-collapse version shows a slow, jittery rise in performance as N increases. This suggests the GPU only starts to see minor efficiency gains as the single parallelized loop becomes large enough to provide a basic level of work for the Streaming Multiprocessors (SMs).
+
+3. Conclusion
+- On the CPU, the effect of collapse(2) is relatively minor and problem-size dependent, as physical cores are fewer and more versatile.
+- On the GPU, the collapse(2) clause is critical. Removing it prevents the hardware from exploiting the 2D grid's inherent parallelism, leading to under-utilization and a failure to reach the high-bandwidth plateaus observed in optimized runs.

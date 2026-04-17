@@ -1,0 +1,68 @@
+name: Autograding Tests
+'on': [push]
+permissions:
+  checks: write
+  actions: read
+  contents: read
+jobs:
+  run-autograding-tests:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-classroom[bot]'
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    - name: c-01-stream
+      id: c-01-stream
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-01-stream
+        setup-command: ''
+        command: ls 01_stream/stream.pdf && ls 01_stream/plot* && ls 01_stream/reasoning.txt
+        timeout: 1
+        max-score: 6
+    - name: c-02-stream-variance
+      id: c-02-stream-variance
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-02-stream-variance
+        setup-command: ''
+        command: ls 02_stream_variance/stream_variance*.pdf && ls 02_stream_variance/plot* && ls 02_stream_variance/reasoning.txt
+        timeout: 1
+        max-score: 6
+    - name: c-03-stream-compiler
+      id: c-03-stream-compiler
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-03-stream-compiler
+        setup-command: ''
+        command: ls 03_stream_compiler/stream_compiler*.pdf && ls 03_stream_compiler/plot* && ls 03_stream_compiler/reasoning.txt
+        timeout: 1
+        max-score: 4
+    - name: c-04-sqmm
+      id: c-04-sqmm
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-04-sqmm
+        setup-command: ''
+        command: ls 04_sqmm/sqmm_perf*.pdf && ls 04_sqmm/plot* && ls 04_sqmm/reasoning.txt
+        timeout: 1
+        max-score: 4
+#    - name: c-05b-time-to-solution
+#      id: c-05b-time-to-solution
+#      uses: classroom-resources/autograding-command-grader@v1
+#      with:
+#        test-name: c-05b-time-to-solution
+#        setup-command: ''
+#        command: ls 05b_time_to_solution/time_to_solution*.pdf && ls 05b_time_to_solution/plot* && ls 05b_time_to_solution/reasoning.txt
+#        timeout: 1
+#        max-score: 1
+    - name: Autograding Reporter
+      uses: classroom-resources/autograding-grading-reporter@v1
+      env:
+        C-01-STREAM_RESULTS: "${{steps.c-01-stream.outputs.result}}"
+        C-02-STREAM-VARIANCE_RESULTS: "${{steps.c-02-stream-variance.outputs.result}}"
+        C-03-STREAM-COMPILER_RESULTS: "${{steps.c-03-stream-compiler.outputs.result}}"
+        C-04-SQMM_RESULTS: "${{steps.c-04-sqmm.outputs.result}}"
+#        C-05b-TIME-TO-SOLUTION_RESULTS: "${{steps.c-05b-time-to-solution.outputs.result}}"
+      with:
+        runners: c-01-stream,c-02-stream-variance,c-03-stream-compiler,c-04-sqmm #,c-05b-time-to-solution

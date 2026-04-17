@@ -1,0 +1,60 @@
+Job start: Tue Jan 13 01:26:00 PM CET 2026
+
+
+2D jacobi on GPU using OpenMP 
+
+Currently Loaded Modules:
+  1) Stages/2026    (S)   4) zlib/1.3.1     (H)   7) nvidia-compilers/25.9-CUDA-13 (g)  10) libpciaccess/0.18.1 (H)  13) libevent/2.1.12 (H)  16) PMIx/5.0.8                19) MPI-settings/UCX
+  2) CUDA/13        (g)   5) binutils/2.44  (H)   8) XZ/5.8.1                      (H)  11) hwloc/2.12.1        (g)  14) UCX-settings/RC      17) NCCL/default-CUDA-13 (g)  20) OpenMPI/5.0.8
+  3) GCCcore/14.3.0 (H)   6) numactl/2.0.19       9) libxml2/2.14.3                (H)  12) OpenSSL/3                15) UCX/default     (g)  18) UCC/default          (g)
+
+  Where:
+   H:  Hidden Module
+   S:  Module is Sticky, requires --force to unload or purge
+   g:  Built with GPU support
+
+ 
+
+/p/software/default/stages/2026/software/GCCcore/14.3.0/bin/gcc
+gcc (GCC) 14.3.0 
+
+Compiled with:  nvc++ -mp=gpu -O3 src/jacobi_gpu_omp.c -o bin/jacobi_gpu_omp.o
+SLURM_JOB_ID: 14357731
+Nodes: jrc0223 ntasks: 1
+--threads-per-core=1 --cpu-freq=22500000-22500000:performance bin/jacobi_gpu_omp.o  {size_N}
+================================= 
+N   MLUPs/sec
+---------------
+120   1153.7920 -- (thlimit 128; nteams 113) 
+144   1805.2070 -- (thlimit 128; nteams 163) 
+173   2383.6905 -- (thlimit 128; nteams 234) 
+208   3548.4347 -- (thlimit 128; nteams 339) 
+250   5399.3862 -- (thlimit 128; nteams 489) 
+300   6893.6531 -- (thlimit 128; nteams 704) 
+360  10316.6387 -- (thlimit 128; nteams 1013) 
+432  14268.0724 -- (thlimit 128; nteams 1459) 
+518  17738.7160 -- (thlimit 128; nteams 2097) 
+622  26135.3616 -- (thlimit 128; nteams 3023) 
+746  35263.8030 -- (thlimit 128; nteams 4348) 
+895  44939.3176 -- (thlimit 128; nteams 6259) 
+1074  56315.9641 -- (thlimit 128; nteams 9012) 
+1289  50982.7335 -- (thlimit 128; nteams 12981) 
+1547  55589.5955 -- (thlimit 128; nteams 18697) 
+1856  60347.2884 -- (thlimit 128; nteams 26913) 
+2227  65806.4203 -- (thlimit 128; nteams 38747) 
+2672  69989.1714 -- (thlimit 128; nteams 55779) 
+3206  75684.5894 -- (thlimit 128; nteams 80301) 
+3847  77520.1714 -- (thlimit 128; nteams 115621) 
+4616  78765.3022 -- (thlimit 128; nteams 166465) 
+5539  79742.4982 -- (thlimit 128; nteams 239692) 
+6647  80338.7485 -- (thlimit 128; nteams 345177) 
+7976  80794.9732 -- (thlimit 128; nteams 497005) 
+9571  81165.2483 -- (thlimit 128; nteams 715657) 
+11485  81376.7958 -- (thlimit 128; nteams 1030510) 
+13782  81453.9290 -- (thlimit 128; nteams 1483934) 
+16538  81609.4196 -- (thlimit 128; nteams 2136762) 
+19846  81693.3006 -- (thlimit 128; nteams 3077061) 
+23815  81813.4696 -- (thlimit 128; nteams 4430893) 
+ 
+Job end: Tue Jan 13 01:27:30 PM CET 2026
+

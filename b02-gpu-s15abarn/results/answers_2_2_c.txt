@@ -1,0 +1,17 @@
+1. Observed Performance Behavior
+- The GPU implementation shows a steep performance increase for small problem sizes (N) as the massive parallel resources of the NVIDIA A100 become saturated.
+- Unlike the CPU version, which suffers dramatic "cliffs" when crossing cache boundaries, the GPU performance reaches a high plateau (approx. 8-9 * 10^4 MLUP/s) and maintains it even for very large working sets.
+- While the L1 cache is very small and resides within individual SMs, the large 40 MiB L2 cache acts as the primary buffer before the system accesses high-bandwidth main memory.
+- The transition past the L2 Cache Bound is much smoother on the GPU than the L3 transition on the CPU.
+
+2. Comparison with CPU Version
+- Peak Performance: The GPU version is significantly faster, achieving performance an order of magnitude higher than the 64-thread CPU version (which peaked around 6 * 10^4 MLUP/s before dropping).
+- Memory Architecture Impact:
+  - CPU: Highly sensitive to cache residency. Crossing the L3 bound forces the CPU to use DDR4/DDR5 RAM, which has low bandwidth, leading to a performance crash.
+  - GPU: While the L2 cache (40 MiB) is the fastest on-chip memory, the GPU is backed by High-Bandwidth Memory (HBM2).
+    - HBM2 provides massive data throughput that allows the Jacobi stencil to remain efficient even when the data doesn't fit in cache.
+- Scalability: The GPU handles large N much better than the CPU. The "memory wall" that limits the CPU is mitigated on the GPU by its specialized throughput-oriented architecture.
+
+3. Efficiency for Small vs. Large Problems
+- For very small N, the GPU is relatively inefficient due to the overhead of launching kernels and the fact that there aren't enough grid points to utilize all available Streaming Multiprocessors (SMs). The "sweet spot" for the GPU is in the large-scale regime where the computational intensity is high enough to hide memory latency and fully saturate the device's bandwidth.
+

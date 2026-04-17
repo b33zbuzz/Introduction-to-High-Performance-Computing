@@ -1,0 +1,31 @@
+b) Explain the differences between the two curves and their origin
+
+The plot shows that the version compiled with OpenMP support, even when run with only one thread, is slightly slower than the purely sequential version. This performance gap is due to the overhead introduced by the OpenMP runtime. The parallel version has to execute additional setup and teardown code for the parallel region, even for a single thread, which adds a small but measurable cost.
+
+c) Explain what you see for “very small”, “intermediate” and “large” working set sizes
+
+- Very small working sets (< 32 KiB): Performance is low for all thread counts. The problem size is too small, and the overhead of creating and managing threads dominates any potential parallelism gains.
+
+- Intermediate working sets (in-cache): For data that fits within the L3 cache, 'close' binding is generally superior. When threads are 'close', they run on cores sharing the same L3 cache, leading to faster data sharing and higher effective bandwidth.
+
+- Large working sets (> L3 cache, streaming region): For data in main memory, 'spread' binding becomes significantly better. Spreading threads across different NUMA domains (different sockets or CCX units) allows them to access different memory controllers simultaneously. This increases the total available DRAM bandwidth, which is the bottleneck for large problem sizes.
+
+d) i) For Nthreads ∈ [16, 32], what do you observe for OMP_PROC_BIND=[close,spread] and why? (hint: think about available cache sizes)
+
+We are now using a significant number of cores. For large, out-of-cache workloads, 'spread' continues to be far superior as it utilizes the full memory bandwidth of the system. We begin to see performance saturation; the bandwidth for 32 threads is not much higher than for 16 threads because the DRAM is the bottleneck and its maximum bandwidth has nearly been reached.
+
+d) ii) For Nthreads ∈ [32, 64, 128, 256], what do you observe and why?
+
+In the streaming region (large working set size), performance completely saturates. The 'spread' curves for 32, 64, 128, and 256 threads are almost identical. This indicates that we have reached the hardware limit for DRAM bandwidth on this node, and adding more threads provides no further benefit. For in-cache workloads, performance often degrades slightly with very high thread counts due to increased synchronization and management overhead.
+
+e) What kind of speeupds do you observe in different regions / for different numbers of threads and why?
+
+On NUMA systems, memory pages are allocated on the physical memory bank closest to the core that first writes to them. This is the "first-touch" policy.
+- Without parallel initialization (naive): The main thread allocates and initializes all arrays. All data therefore resides in the memory local to core 0. When multiple threads are spread across different sockets, they must constantly perform slow, remote memory accesses.
+- With parallel initialization: Each thread initializes its own portion of the array. The data is therefore physically distributed across the NUMA nodes. When the main computation begins, each thread's data is already local, leading to much faster memory access.
+- Speedup observations: The speedup plots confirm this. For 'close' binding, the speedup is ~1 because all threads are already on the same NUMA node as the data. For 'spread' binding, the speedup is significant (up to 2-3x) for large, out-of-cache workloads, as it eliminates the remote memory access bottleneck.
+
+f) What kind of speedups do you observe in different regions / for different numbers of threads and why?
+
+In fine-grained parallelism, a team of threads is created and destroyed (a "fork-join" event) for every iteration of the outer timing loop. This overhead can be costly if the work inside the loop is very fast. In coarse-grained parallelism, we create the thread team only ONCE, outside the timing loop. This eliminates the repeated fork-join overhead.
+- Speedup observations: The speedup plot confirms this theory. The speedup is most significant (e.g., 1.1x - 1.2x) for VERY SMALL working set sizes where the kernel execution time is extremely short and comparable to the fork-join overhead. For large working set sizes, the kernel execution time is much longer, making the fork-join overhead negligible in comparison. Therefore, the speedup approaches 1.0. This optimization is most important for codes with many, rapid, small parallel computations.

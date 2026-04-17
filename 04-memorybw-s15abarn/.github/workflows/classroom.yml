@@ -1,0 +1,117 @@
+name: Autograding Tests
+'on': [push]
+permissions:
+  checks: write
+  actions: read
+  contents: read
+jobs:
+  run-autograding-tests:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-classroom[bot]'
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    - name: c-01-memaccess
+      id: c-01-memaccess
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-01-memaccess
+        setup-command: ''
+        command: md5sum 01_memaccess/answers.txt | grep -v 6e8f4fb4212a3bd0b8c8fdf9d21a7013
+        timeout: 1
+        max-score: 6
+    - name: build stream_benchmark
+      run: | 
+        cd 02_stream &&
+        cmake -B build_gh -DCMAKE_BUILD_TYPE=release -DCMAKE_CXX_FLAGS="-march=native -mtune=native -O3" &&
+        VERBOSE=1 cmake --build build_gh --config release
+    - name: c-02-stream-copy
+      id: c-02-stream-copy
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-02-stream-copy
+        setup-command: ''
+        command: 02_stream/build_gh/tests/test_copy
+        timeout: 1
+        max-score: 1
+    - name: c-02-stream-scale
+      id: c-02-stream-scale
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-02-stream-scale
+        setup-command: ''
+        command: 02_stream/build_gh/tests/test_scale
+        timeout: 1
+        max-score: 1
+    - name: c-02-stream-add
+      id: c-02-stream-add
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-02-stream-add
+        setup-command: ''
+        command: 02_stream/build_gh/tests/test_add
+        timeout: 1
+        max-score: 1
+    - name: c-02-stream-triad
+      id: c-02-stream-triad
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-02-stream-triad
+        setup-command: ''
+        command: 02_stream/build_gh/tests/test_triad
+        timeout: 1
+        max-score: 1
+    - name: c-02-stream-benchmark
+      id: c-02-stream-benchmark
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-02-stream-benchmark
+        setup-command: ''
+        command: |
+          02_stream/build_gh/benchmarks/stream_benchmark --kernel copy --max-size 512 &&
+          02_stream/build_gh/benchmarks/stream_benchmark --kernel scale --max-size 512 &&
+          02_stream/build_gh/benchmarks/stream_benchmark --kernel add --max-size 512 &&
+          02_stream/build_gh/benchmarks/stream_benchmark --kernel triad --max-size 512 
+        timeout: 1
+        max-score: 2
+    - name: c-02-stream-answers
+      id: c-02-stream-answers
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-02-stream-answers
+        setup-command: ''
+        command: md5sum 02_stream/results/answers.txt | grep -v a8cb9d15f769d886356c5ced4956d3fe
+        timeout: 1
+        max-score: 14
+    - name: c-02-stream-job
+      id: c-02-stream-job
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-02-stream-job
+        setup-command: ''
+        command: test $(ls 02_stream/jobscript/logs/* | wc | awk '{print $1}') -ge 2 
+        timeout: 1
+        max-score: 1
+    - name: c-02-stream-results
+      id: c-02-stream-results
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-02-stream-results
+        setup-command: ''
+        command: test $(ls 02_stream/results/copy.txt 02_stream/results/scale.txt 02_stream/results/add.txt 02_stream/results/triad.txt | wc | awk '{print $1}') -eq 4
+        timeout: 1
+        max-score: 2
+    - name: Autograding Reporter
+      uses: classroom-resources/autograding-grading-reporter@v1
+      env:
+        C-01-MEMACCESS_RESULTS: "${{steps.c-01-memaccess.outputs.result}}"
+        C-02-STREAM-COPY_RESULTS: "${{steps.c-02-stream-copy.outputs.result}}"
+        C-02-STREAM-SCALE_RESULTS: "${{steps.c-02-stream-scale.outputs.result}}"
+        C-02-STREAM-ADD_RESULTS: "${{steps.c-02-stream-add.outputs.result}}"
+        C-02-STREAM-TRIAD_RESULTS: "${{steps.c-02-stream-triad.outputs.result}}"
+        C-02-STREAM-BENCHMARK_RESULTS: "${{steps.c-02-stream-benchmark.outputs.result}}"
+        C-02-STREAM-ANSWERS_RESULTS: "${{steps.c-02-stream-answers.outputs.result}}"
+        C-02-STREAM-JOB_RESULTS: "${{steps.c-02-stream-job.outputs.result}}"
+        C-02-STREAM-RESULTS_RESULTS: "${{steps.c-02-stream-results.outputs.result}}"
+      with:
+        runners: c-01-memaccess,c-02-stream-copy,c-02-stream-scale,c-02-stream-add,c-02-stream-triad,c-02-stream-benchmark,c-02-stream-answers,c-02-stream-job,c-02-stream-results

@@ -1,0 +1,12 @@
+b)
+- For each kernel, what is the maximum achieved effective bandwidth for working set sizes at or below the L3 cache size (512 MiB)? At what number of threads is this maximum achieved and with which thread pinning?
+
+For in-cache workloads, performance is maximized with 'close' binding. The maximum bandwidth is typically achieved with a moderate number of threads (around 8-16), before overhead from managing too many threads on a single NUMA node starts to degrade performance.
+
+- For each kernel, what is the maximum achieved effective bandwidth for working set sizes in the memory streaming region? At what number of threads is this maximum achieved and for which thread pinning?
+
+For out-of-cache workloads, performance is maximized with 'spread' binding. The bandwidth scales well up to about 32-64 threads and then saturates. Adding more threads beyond this point does not increase performance.
+
+- What is your best estimate for the achievable DRAM memory bandwidth on this architecure?
+
+The best estimate is the saturation point of the 'spread' curves in the streaming region. Looking at the plots, this value is approximately 1200-1300 GB/s for the Triad kernel, which is the most memory-intensive operation. This represents the maximum rate at which the hardware can transfer data from main memory to the CPUs.

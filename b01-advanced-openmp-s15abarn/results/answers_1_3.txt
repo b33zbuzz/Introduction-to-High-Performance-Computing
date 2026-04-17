@@ -1,0 +1,16 @@
+1.3.c) Analysis of CG Solver Performance:
+
+- Do ws and bw make sense?
+Yes. The working set (ws) includes multiple vectors (x, p, r, Ap), making it larger than a single stencil operation. The cg_bw (actual data movement) is the more physically meaningful bandwidth metric for this complex algorithm.
+
+- Does the average flop rate make sense?
+Yes. The flop rate is an average over all operations in the CG iteration: one highly parallel stencil and several less scalable vector operations (dot products, axpy).
+
+- How does solver performance compare to stencil performance?
+The plots show that the overall performance of the CG solver (~25 GFLOP/s peak) is significantly lower than the peak performance of the pure stencil operator (~50 GFLOP/s). The scaling is also much poorer; performance drops after 128 threads.
+
+- Why?
+This is because the CG algorithm is bottlenecked by its least scalable components: the two 'dot' product reductions per iteration.
+  - A dot product is a global operation that requires communication and synchronization across ALL threads. This synchronization is a major bottleneck that does not exist in the pure stencil kernel.
+  - As we add more threads, the cost of this global synchronization increases. Beyond 128 threads, the cost of synchronizing the dot products becomes greater than the benefit of adding more threads to the stencil part, and the total performance decreases.
+  - This also explains why 'close' binding eventually outperforms 'spread'. While 'spread' is better for raw bandwidth (good for the stencil), 'close' is much better for synchronization latency (good for the dot product). As the dot product becomes the dominant bottleneck at high thread counts, the binding strategy that favors it ('close') wins.

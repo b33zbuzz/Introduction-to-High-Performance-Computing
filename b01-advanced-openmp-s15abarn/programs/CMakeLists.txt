@@ -1,0 +1,5 @@
+add_executable(cg_solve cg_solve.cpp)
+target_include_directories(cg_solve PRIVATE ${CMAKE_SOURCE_DIR}/programs/include)
+target_include_directories(cg_solve PRIVATE ${CMAKE_SOURCE_DIR}/include)
+target_include_directories(cg_solve PRIVATE ${CMAKE_BINARY_DIR}/include)
+target_link_libraries(cg_solve PRIVATE OpenMP::OpenMP_CXX)

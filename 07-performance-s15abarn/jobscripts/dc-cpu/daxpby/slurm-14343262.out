@@ -1,0 +1,63 @@
+Job start: Tue  6 Jan 21:32:55 CET 2026
+Report: Slurm Configuration
+Job ID: 14343262
+Node list: jrc0736
+Node cabinets and electric groups
+   ActiveFeatures=cpu,rack13,cell07
+The following modules were not unloaded:
+  (Use "module --force purge" to unload all):
+
+  1) Stages/2026
+
+  [01;33mThis stage is deprecated. Please consider moving to a new stage (2026
+or newer)[0m
+
+
+The following have been reloaded with a version change:
+  1) Stages/2026 => Stages/2024
+
+
+Currently Loaded Modules:
+  1) Stages/2024     (S)   6) ncurses/.6.4 (H)  11) libarchive/3.6.2
+  2) GCCcore/.12.3.0 (H)   7) bzip2/.1.0.8 (H)  12) CMake/3.26.3
+  3) zlib/.1.2.13    (H)   8) OpenSSL/1.1       13) OpenBLAS/0.3.23
+  4) binutils/.2.40  (H)   9) cURL/8.0.1
+  5) GCC/12.3.0           10) XZ/.5.4.2    (H)
+
+  Where:
+   H:  Hidden Module
+   S:  Module is Sticky, requires --force to unload or purge
+
+ 
+
+
+daxpby
+                kernel        size        wset      niter   timing          gb         gbs       gflop      gflops
+                daxpby         512   1.229e-05      37032    1.225   4.550e-01   3.715e-01   5.688e-02   4.644e-02
+                daxpby        8192   1.966e-04      59298    1.960   1.166e+01   5.948e+00   1.457e+00   7.436e-01
+                daxpby       65536   1.573e-03      61711    2.016   9.706e+01   4.815e+01   1.213e+01   6.019e+00
+                daxpby      524288   1.258e-02      60847    2.055   7.656e+02   3.726e+02   9.570e+01   4.658e+01
+                daxpby     2097152   5.033e-02      53492    2.087   2.692e+03   1.290e+03   3.365e+02   1.613e+02
+                daxpby     8388608   2.013e-01      18096    1.726   3.643e+03   2.110e+03   4.554e+02   2.638e+02
+                daxpby    33554432   8.053e-01       5334    0.900   4.296e+03   4.774e+03   5.369e+02   5.968e+02
+                daxpby   134217728   3.221e+00        192    2.046   6.185e+02   3.022e+02   7.731e+01   3.778e+01
+                daxpby   536870912   1.288e+01         50    2.074   6.442e+02   3.106e+02   8.053e+01   3.882e+01
+                daxpby  1073741824   2.577e+01         26    2.154   6.700e+02   3.110e+02   8.375e+01   3.888e+01
+
+
+
+daxpby_kokkos_kernels
+                kernel        size        wset      niter   timing          gb         gbs       gflop      gflops
+ daxpby_kokkos_kernels         512   1.229e-05      36478    1.223   4.482e-01   3.664e-01   5.603e-02   4.580e-02
+ daxpby_kokkos_kernels        8192   1.966e-04      48416    1.640   9.519e+00   5.804e+00   1.190e+00   7.255e-01
+ daxpby_kokkos_kernels       65536   1.573e-03      36875    1.304   5.800e+01   4.448e+01   7.250e+00   5.561e+00
+ daxpby_kokkos_kernels      524288   1.258e-02      57973    2.032   7.295e+02   3.589e+02   9.118e+01   4.487e+01
+ daxpby_kokkos_kernels     2097152   5.033e-02      49778    2.041   2.505e+03   1.228e+03   3.132e+02   1.535e+02
+ daxpby_kokkos_kernels     8388608   2.013e-01      18825    1.399   3.790e+03   2.710e+03   4.737e+02   3.387e+02
+ daxpby_kokkos_kernels    33554432   8.053e-01       5692    1.049   4.584e+03   4.370e+03   5.730e+02   5.463e+02
+ daxpby_kokkos_kernels   134217728   3.221e+00        193    2.017   6.217e+02   3.083e+02   7.771e+01   3.853e+01
+ daxpby_kokkos_kernels   536870912   1.288e+01         50    2.075   6.442e+02   3.105e+02   8.053e+01   3.881e+01
+ daxpby_kokkos_kernels  1073741824   2.577e+01         26    2.156   6.700e+02   3.108e+02   8.375e+01   3.885e+01
+
+
+Job end: Tue  6 Jan 21:33:34 CET 2026

@@ -1,0 +1,161 @@
+name: Autograding Tests
+'on': [push]
+permissions:
+  checks: write
+  actions: read
+  contents: read
+jobs:
+  run-autograding-tests:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-classroom[bot]'
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    - name: c-1a-run
+      id: c-1a-run
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-1a-run
+        setup-command: ''
+        command: |
+          ls logs/log_*_jacobi_cpu_omp.out &&
+          ls logs/log_*_jacobi_cpu_omp.err
+        timeout: 1
+        max-score: 1
+    - name: c-1b-plot
+      id: c-1b-plot
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-1b-plot
+        setup-command: ''
+        command: |
+          ls results/plot_jacobi_cpu_omp.pdf
+        timeout: 1
+        max-score: 2
+    - name: c-1c-answers
+      id: c-1c-answers
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-1c-answers
+        setup-command: ''
+        command: |
+          md5sum results/answers_2_1_c.txt | grep -v 4efc8d09dbe46153fb8f392e055bdeb2
+        timeout: 1
+        max-score: 2
+    - name: c-2a-src-run
+      id: c-2a-src-run
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-2a-src-run
+        setup-command: ''
+        command: |
+          md5sum src/jacobi_gpu_omp.c | grep -v e626558ae00abcbbef198ee43070aa71 &&
+          ls logs/log_*_jacobi_gpu_omp.out &&
+          ls logs/log_*_jacobi_gpu_omp.err
+        timeout: 1
+        max-score: 4
+    - name: c-2b-plot
+      id: c-2b-plot
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-2b-plot
+        setup-command: ''
+        command: |
+          ls results/plot_jacobi_gpu_omp.pdf
+        timeout: 1
+        max-score: 1
+    - name: c-2c-answers
+      id: c-2c-answers
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-2c-answers
+        setup-command: ''
+        command: |
+          md5sum results/answers_2_2_c.txt | grep -v 370ae09b5c3cddb73af44560ada49444
+        timeout: 1
+        max-score: 2
+    - name: c-2d-nocollapse-src-run
+      id: c-2d-nocollapse-src-run
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-2d-nocollapse-src-run
+        setup-command: ''
+        command: |
+          md5sum src/jacobi_cpu_omp_nocollapse.c | grep -v c89de4f3edc012fdee30a413a37c2f25 &&
+          md5sum src/jacobi_gpu_omp_nocollapse.c | grep -v ce37aa620ca1235d29a51e04acce4049 &&
+          ls logs/log_*_jacobi_cpu_omp_nocollapse.out &&
+          ls logs/log_*_jacobi_cpu_omp_nocollapse.err &&
+          ls logs/log_*_jacobi_gpu_omp_nocollapse.out &&
+          ls logs/log_*_jacobi_gpu_omp_nocollapse.err
+        timeout: 1
+        max-score: 1
+    - name: c-2d-nocollapse-plot
+      id: c-2d-nocollapse-plot
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-2d-nocollapse-plot
+        setup-command: ''
+        command: |
+          ls results/plot_jacobi_cpu_omp_nocollapse.pdf &&
+          ls results/plot_jacobi_gpu_omp_nocollapse.pdf
+        timeout: 1
+        max-score: 1
+    - name: c-2d-nocollapse-answers
+      id: c-2d-nocollapse-answers
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-2d-nocollapse-answers
+        setup-command: ''
+        command: |
+          md5sum results/answers_2_2_d.txt | grep -v 370ae09b5c3cddb73af44560ada49444
+        timeout: 1
+        max-score: 1
+    - name: c-3a-src-run
+      id: c-3a-src-run
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-3a-src-run
+        setup-command: ''
+        command: |
+          md5sum src/jacobi_gpu_cuda.cu | grep -v 4244fd03e814f48fdadc49b04b505f78 &&
+          ls logs/log_*_jacobi_gpu_cuda.out &&
+          ls logs/log_*_jacobi_gpu_cuda.err
+        timeout: 1
+        max-score: 5
+    - name: c-3b-plot
+      id: c-3b-plot
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-3b-plot
+        setup-command: ''
+        command: |
+          ls results/plot_jacobi_gpu.pdf
+        timeout: 1
+        max-score: 2
+    - name: c-3c-answers
+      id: c-3c-answers
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-3c-answers
+        setup-command: ''
+        command: |
+          md5sum results/answers_2_3_c.txt | grep -v 5fc4861406264aed2abbd939639fdb8e
+        timeout: 1
+        max-score: 3
+    - name: Autograding Reporter
+      uses: classroom-resources/autograding-grading-reporter@v1
+      env:
+        C-1A-RUN_RESULTS: "${{steps.c-1a-run.outputs.result}}"
+        C-1B-PLOT_RESULTS: "${{steps.c-1b-plot.outputs.result}}"
+        C-1C-ANSWERS_RESULTS: "${{steps.c-1c-answers.outputs.result}}"
+        C-2A-SRC-RUN_RESULTS: "${{steps.c-2a-src-run.outputs.result}}"
+        C-2B-PLOT_RESULTS: "${{steps.c-2b-plot.outputs.result}}"
+        C-2C-ANSWERS_RESULTS: "${{steps.c-2c-answers.outputs.result}}"
+        C-2D-NOCOLLAPSE-SRC-RUN_RESULTS: "${{steps.c-2d-nocollapse-src-run.outputs.result}}"
+        C-2D-NOCOLLAPSE-PLOT_RESULTS: "${{steps.c-2d-nocollapse-plot.outputs.result}}"
+        C-2D-NOCOLLAPSE-ANSWERS_RESULTS: "${{steps.c-2d-nocollapse-answers.outputs.result}}"
+        C-3A-SRC-RUN_RESULTS: "${{steps.c-3a-src-run.outputs.result}}"
+        C-3B-PLOT_RESULTS: "${{steps.c-3b-plot.outputs.result}}"
+        C-3C-ANSWERS_RESULTS: "${{steps.c-3c-answers.outputs.result}}"
+      with:
+        runners: c-1a-run,c-1b-plot,c-1c-answers,c-2a-src-run,c-2b-plot,c-2c-answers,c-2d-nocollapse-src-run,c-2d-nocollapse-plot,c-2d-nocollapse-answers,c-3a-src-run,c-3b-plot,c-3c-answers

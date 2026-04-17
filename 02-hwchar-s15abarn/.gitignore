@@ -1,0 +1,7 @@
+tags*
+*.swp
+CMakeFiles
+CMakeCache.txt
+Makefile
+busy
+cmake_install.cmake

@@ -1,0 +1,118 @@
+name: Autograding Tests
+'on': [push]
+permissions:
+  checks: write
+  actions: read
+  contents: read
+jobs:
+  run-autograding-tests:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-classroom[bot]'
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    - name: c-01-answers
+      id: c-01-answers
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-01-answers
+        setup-command: ''
+        command: |
+          md5sum results/answers_1_1.txt | grep -v 37918c4e36746e3417becc1bde5bf0c5
+        timeout: 1
+        max-score: 3
+    - name: build
+      run: |
+        cmake -B build_gh -DCMAKE_BUILD_TYPE=release -DCMAKE_CXX_FLAGS="-march=native -mtune=native -O3" &&
+        VERBOSE=1 cmake --build build_gh --config release --parallel
+    - name: c-01-parallel
+      id: c-01-parallel
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-01-parallel
+        setup-command: ''
+        command: |
+          OMP_NUM_THREADS=16 ./build_gh/tests/test_stencil_2d &&
+          grep -q "pragma omp" ./include/stencil.hpp &&
+          grep -q "pragma omp" ./include/stencil_benchmark.hpp &&
+          grep -q "pragma omp" ./include/lattice.hpp
+        timeout: 1
+        max-score: 3
+    - name: c-01-test-logs
+      id: c-01-test-logs
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-01-test-logs
+        setup-command: ''
+        command: |
+          test $(ls results/test_logs/nt*log | wc | awk '{print $1}') -ge 18 &&
+          ! grep -q FAILURE results/test_logs/nt*log
+        timeout: 1
+        max-score: 4
+    - name: c-02-logs-plots
+      id: c-02-logs-plots
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-02-logs-plots
+        setup-command: ''
+        command: |
+          ls jobscript/logs/log_*_benchmark_stencil_2d_5p.out &&
+          ls results/stencil*pdf && 
+          ls results/plot_stencil* 
+        timeout: 1
+        max-score: 4
+    - name: c-02-answers
+      id: c-02-answers
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-02-answers
+        setup-command: ''
+        command: |
+          md5sum results/answers_1_2.txt | grep -v 97fea721094f1a94b73062236969fc16
+        timeout: 1
+        max-score: 6
+    - name: c-03-cg
+      id: c-03-cg
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-03-cg
+        setup-command: ''
+        command: |
+          OMP_NUM_THREADS=16 ./build_gh/programs/cg_solve -s 512 -i 20
+        timeout: 1
+        max-score: 5
+    - name: c-03-logs-plots
+      id: c-03-logs-plots
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-03-logs-plots
+        setup-command: ''
+        command: |
+          ls jobscript/logs/log_*_benchmark_cg.out &&
+          ls results/cg*pdf && 
+          ls results/plot_cg*
+        timeout: 1
+        max-score: 4
+    - name: c-03-answers
+      id: c-03-answers
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-03-answers
+        setup-command: ''
+        command: |
+          md5sum results/answers_1_3.txt | grep -v b3717fcd44123e8cd503d0464c763186
+        timeout: 1
+        max-score: 1
+    - name: Autograding Reporter
+      uses: classroom-resources/autograding-grading-reporter@v1
+      env:
+        C-01-ANSWERS_RESULTS: "${{steps.c-01-answers.outputs.result}}"
+        C-01-PARALLEL_RESULTS: "${{steps.c-01-parallel.outputs.result}}"
+        C-01-TEST-LOGS_RESULTS: "${{steps.c-01-test-logs.outputs.result}}"
+        C-02-LOGS-PLOTS_RESULTS: "${{steps.c-02-logs-plots.outputs.result}}"
+        C-02-ANSWERS_RESULTS: "${{steps.c-02-answers.outputs.result}}"
+        C-03-CG_RESULTS: "${{steps.c-03-cg.outputs.result}}"
+        C-03-LOGS-PLOTS_RESULTS: "${{steps.c-03-logs-plots.outputs.result}}"
+        C-03-ANSWERS_RESULTS: "${{steps.c-03-answers.outputs.result}}"
+      with:
+        runners: c-01-answers,c-01-parallel,c-01-test-logs,c-02-logs-plots,c-02-answers,c-03-cg,c-03-logs-plots,c-03-answers

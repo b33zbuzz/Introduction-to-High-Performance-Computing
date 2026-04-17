@@ -1,0 +1,118 @@
+name: Autograding Tests
+'on': [push]
+permissions:
+  checks: write
+  actions: read
+  contents: read
+jobs:
+  run-autograding-tests:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-classroom[bot]'
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    - name: c-01-cpu
+      id: c-01-cpu
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-01-cpu
+        setup-command: ''
+        command: md5sum 01_cpu/answers.txt | grep -v 6e8f4fb4212a3bd0b8c8fdf9d21a7013
+        timeout: 1
+        max-score: 8
+    - name: c-02-pipeline-a
+      id: c-02-pipeline-a
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-02-pipeline-a
+        setup-command: ''
+        command: test $(ls -l 02_pipeline/a.txt | awk '{print $5}') -ne 0
+        timeout: 1
+        max-score: 1
+    - name: c-02-pipeline-b
+      id: c-02-pipeline-b
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-02-pipeline-b
+        setup-command: ''
+        command: md5sum 02_pipeline/b.txt | grep -v d13aa41b84744eda51bd6d6a27c29b26
+        timeout: 1
+        max-score: 4
+    - name: c-02-pipeline-c
+      id: c-02-pipeline-c
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-02-pipeline-c
+        setup-command: ''
+        command: md5sum 02_pipeline/c.txt | grep -v d13aa41b84744eda51bd6d6a27c29b26
+        timeout: 1
+        max-score: 1
+    - name: c-02-pipeline-d
+      id: c-02-pipeline-d
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-02-pipeline-d
+        setup-command: ''
+        command: md5sum 02_pipeline/d.txt | grep -v d13aa41b84744eda51bd6d6a27c29b26
+        timeout: 1
+        max-score: 2
+    - name: c-03-extract-a
+      id: c-03-extract-a
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-03-extract-a
+        setup-command: ''
+        command: test $(ls -l 03_extract/a_lscpu_login.txt | awk '{print $5}') -ne 0
+        timeout: 1
+        max-score: 1
+    - name: c-03-extract-b
+      id: c-03-extract-b
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-03-extract-b
+        setup-command: ''
+        command: test $(ls -l 03_extract/b_lscpu_compute.txt | awk '{print $5}') -ne 0
+        timeout: 1
+        max-score: 1
+    - name: c-03-extract-c
+      id: c-03-extract-c
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-03-extract-c
+        setup-command: ''
+        command: test $(ls -l 03_extract/c_likwid_login.txt | awk '{print $5}') -ne 0 && test $(ls -l 03_extract/c_likwid_login_caches.txt | awk '{print $5}') -ne 0
+        timeout: 1
+        max-score: 2
+    - name: c-03-extract-d
+      id: c-03-extract-d
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-03-extract-d
+        setup-command: ''
+        command: test $(ls -l 03_extract/d_likwid_compute_caches.txt | awk '{print $5}') -ne 0
+        timeout: 1
+        max-score: 1
+    - name: c-03-extract-answers
+      id: c-03-extract-answers
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: c-03-extract-answers
+        setup-command: ''
+        command: md5sum 03_extract/answers.txt | grep -v 6e8f4fb4212a3bd0b8c8fdf9d21a7013
+        timeout: 1
+        max-score: 1
+    - name: Autograding Reporter
+      uses: classroom-resources/autograding-grading-reporter@v1
+      env:
+        C-01-CPU_RESULTS: "${{steps.c-01-cpu.outputs.result}}"
+        C-02-PIPELINE-A_RESULTS: "${{steps.c-02-pipeline-a.outputs.result}}"
+        C-02-PIPELINE-B_RESULTS: "${{steps.c-02-pipeline-b.outputs.result}}"
+        C-02-PIPELINE-C_RESULTS: "${{steps.c-02-pipeline-c.outputs.result}}"
+        C-02-PIPELINE-D_RESULTS: "${{steps.c-02-pipeline-d.outputs.result}}"
+        C-03-EXTRACT-A_RESULTS: "${{steps.c-03-extract-a.outputs.result}}"
+        C-03-EXTRACT-B_RESULTS: "${{steps.c-03-extract-b.outputs.result}}"
+        C-03-EXTRACT-C_RESULTS: "${{steps.c-03-extract-c.outputs.result}}"
+        C-03-EXTRACT-D_RESULTS: "${{steps.c-03-extract-d.outputs.result}}"
+        C-03-EXTRACT-ANSWERS_RESULTS: "${{steps.c-03-extract-answers.outputs.result}}"
+      with:
+        runners: c-01-cpu,c-02-pipeline-a,c-02-pipeline-b,c-02-pipeline-c,c-02-pipeline-d,c-03-extract-a,c-03-extract-b,c-03-extract-c,c-03-extract-d,c-03-extract-answers

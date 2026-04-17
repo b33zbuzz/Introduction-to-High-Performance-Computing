@@ -1,0 +1,27 @@
+1.1.a) Arithmetic Intensity in double precision (FP64):
+- FLOPs per point: 5 (4 additions, 1 multiplication).
+- Memory per point: 5 reads + 1 write = 6 accesses. Each access is a double (8 bytes). Total bytes = 6 * 8 = 48 bytes.
+- Arithmetic Intensity = FLOPs / Bytes = 5 / 48 ≈ 0.104 FLOPs/Byte. 
+
+1.1.b) Arithmetic Intensity in single precision (FP32):
+- FLOPs per point: 5.
+- Memory per point: 6 accesses. Each access is a float (4 bytes). Total bytes = 6 * 4 = 24 bytes.
+- Arithmetic Intensity = FLOPs / Bytes = 5 / 24 ≈ 0.208 FLOPs/Byte.
+
+1.1.c) Expected performance in the memory streaming region (double precision):
+The arithmetic intensity is very low, meaning the kernel is memory-bound. Performance will be limited by the DRAM bandwidth, not the CPU's peak performance.
+Performance ≈ Arithmetic Intensity * Bandwidth.
+
+Theoretically speaking, the achievable DRAM bandwidth of a JURECA node is around 340–360 GB/s for a memory-intensive kernel using both sockets.
+Technical Details:
+Hardware: JURECA DC-CPU nodes feature 2 AMD EPYC 7742 CPUs
+Memory Configuration: Each CPU has 8 memory channels populated with DDR4-3200 memory (16 channels total per node)
+Theoretical Peak: 16 channels times 3.2GT/s times 8 bytes = 409.6GB/s
+Efficiency: The AMD "Rome" architecture typically achieves ~83-88% of theoretical peak bandwidth in benchmarks like STREAM, resulting in the ~350 GB/s figure
+
+Based on the previous assignment and the above approximation, let's assume the achievable DRAM bandwidth of a JURECA node is around 400GB/s for a memory-intensive kernel using both sockets.
+
+
+Expected GFLOP/s ≈ (5 / 48 FLOPs/Byte) * 400 GB/s ≈ 0.104 * 400 ≈ 41.6 GFLOP/s
+That is a good performance for the memory streaming region, but low compared to the max of 4.6TFLOP/s achievable in the cache.
+

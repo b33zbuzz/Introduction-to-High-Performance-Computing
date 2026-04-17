@@ -1,0 +1,14 @@
+1.2.b) Fastest kernel for small working sets (64 threads):
+For small, in-cache working sets (the "hump" region between ~10^0 and ~10^2 MiB on the plots), the 'pull' stencil is generally the fastest.
+Reasoning: As seen in the "Performance for 64 Threads" plot, the blue lines ('pull') consistently reach a higher peak GFLOP/s in this region than the 'push' (orange) or 'halopush' (green) kernels. This is because 'pull' has the simplest memory access pattern and avoids the overhead of atomic operations. Atomics add significant overhead, especially with high thread counts causing contention on shared cache lines, which is why 'push' and 'halopush' are visibly slower in this cache-sensitive region.
+
+
+1.2.c) Fastest kernel for largest working sets (128 threads):
+For the largest, out-of-cache working sets (the "streaming region" > 10^2 MiB), the 'halopush' stencil is the fastest.
+Reasoning: In the "Performance for 128 Threads" plot, looking at the far right, the solid green line ('halopush static (spread)') is consistently the top performer. Performance here is limited by DRAM bandwidth. The 'halopush' method is designed to be bandwidth-efficient by reading input data once into temporary halo arrays, which can be better managed by hardware prefetchers. It avoids the more random-access nature of the 'push' stencil's atomic updates, which is less efficient for the memory controller when data is spread across the system.
+
+1.2.d) Comparison of expected vs. actual performance:
+The actual performance achieved is remarkably close to the expected performance calculated in 1.1.c.
+- Expected performance: ~47 GFLOP/s.
+- Actual achieved performance: The "Performance for 256 Threads" plot shows the top-performing kernel ('halopush static spread') reaching a plateau at approximately 50 GFLOP/s in the streaming region.
+This close match visually confirms that the stencil is a memory-bound kernel. Its performance is almost entirely dictated by the achievable DRAM bandwidth, just as the arithmetic intensity calculation predicted.

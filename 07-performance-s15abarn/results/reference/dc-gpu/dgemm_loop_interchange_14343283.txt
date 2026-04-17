@@ -1,0 +1,9 @@
+                kernel        size        wset      niter   timing          gb         gbs       gflop      gflops
+dgemm_loop_interchange          64   9.830e-05       4398    1.599   5.765e-01   3.606e-01   2.360e+00   1.476e+00
+dgemm_loop_interchange         128   3.932e-04       1453    2.025   7.618e-01   3.762e-01   6.166e+00   3.045e+00
+dgemm_loop_interchange         256   1.573e-03        174    2.020   3.649e-01   1.807e-01   5.873e+00   2.908e+00
+dgemm_loop_interchange         512   6.291e-03         44    2.053   3.691e-01   1.798e-01   1.185e+01   5.771e+00
+dgemm_loop_interchange        1024   2.517e-02         12    2.341   4.027e-01   1.720e-01   2.581e+01   1.102e+01
+dgemm_loop_interchange        2048   1.007e-01          2    4.203   2.684e-01   6.386e-02   3.438e+01   8.181e+00
+dgemm_loop_interchange        4096   4.027e-01          2   17.860   1.074e+00   6.012e-02   2.750e+02   1.540e+01
+dgemm_loop_interchange        8192   1.611e+00          2   76.650   4.295e+00   5.603e-02   2.199e+03   2.869e+01

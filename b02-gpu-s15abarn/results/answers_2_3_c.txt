@@ -1,0 +1,17 @@
+Performance Comparison: Pure CUDA vs. OpenMP
+
+1. Performance at Small to Medium Problem Sizes (N)
+- The Pure CUDA implementation (purple curve) significantly outperforms the OpenMP offload version (green curve) in the region before the L2 cache limit.
+- This is likely due to the lower overhead of the native CUDA runtime. OpenMP target offloading involves additional abstraction layers for managing data mapping and kernel launching. For smaller problems where the computation time is short, this "runtime overhead" dominates the OpenMP performance. Native CUDA kernel launches are lighter and faster, allowing better utilization of the GPU for smaller workloads.
+
+2. Performance "Peak" near L2 Cache
+- The CUDA version exhibits a distinct performance peak (reaching ~1.1 * 10^5 MLUP/s) just before the working set exceeds the 40 MiB L2 cache. The OpenMP version approaches this limit more gradually but does not peak as high.
+- This suggests that the nvcc compiler (used for Pure CUDA) generates more efficient machine code than the OpenMP offload compiler in this regime. It likely optimizes register usage and L1/shared memory access better, allowing the hardware to sustain higher throughput while the data still resides in the fast L2 cache.
+
+3. Convergence at Large Problem Sizes
+- As the problem size increases beyond the L2 cache limit (vertical dashed line), both curves converge to the exact same performance plateau (~8 * 10^4 MLUP/s).
+- This confirms that for large grid sizes, the application becomes Memory Bound. Once the data must be fetched from the GPU's main memory (HBM2), the bottleneck is the physical memory bandwidth of the device, not the instruction overhead. Since both implementations access the same memory hardware with similar access patterns (stencil), they hit the same hardware speed limit.
+
+4. Conclusion
+- OpenMP is highly effective for large-scale problems where memory bandwidth is the bottleneck, achieving near-native performance with significantly less code complexity.
+- Pure CUDA is superior for smaller problem sizes or latency-sensitive applications where minimizing launch overhead is critical. It also allows for finer-grained optimizations that can exploit on-chip caches more effectively before the memory wall is hit.

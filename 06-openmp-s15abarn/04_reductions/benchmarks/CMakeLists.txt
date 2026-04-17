@@ -1,0 +1,11 @@
+add_executable(vector_sqnorm_benchmark vector_sqnorm_benchmark.cpp ${CMAKE_SOURCE_DIR}/src/vector_sqnorm.cpp)
+target_include_directories(vector_sqnorm_benchmark PRIVATE ${CMAKE_SOURCE_DIR}/benchmarks/include)
+target_include_directories(vector_sqnorm_benchmark PRIVATE ${CMAKE_SOURCE_DIR}/include)
+target_include_directories(vector_sqnorm_benchmark PRIVATE ${CMAKE_BINARY_DIR}/include)
+target_link_libraries(vector_sqnorm_benchmark PRIVATE OpenMP::OpenMP_CXX)
+
+add_executable(vector_sqnorm_benchmark_sequential vector_sqnorm_benchmark.cpp ${CMAKE_SOURCE_DIR}/src/vector_sqnorm.cpp)
+target_include_directories(vector_sqnorm_benchmark_sequential PRIVATE ${CMAKE_SOURCE_DIR}/benchmarks/include)
+target_include_directories(vector_sqnorm_benchmark_sequential PRIVATE ${CMAKE_SOURCE_DIR}/include)
+target_include_directories(vector_sqnorm_benchmark_sequential PRIVATE ${CMAKE_BINARY_DIR}/include)
+

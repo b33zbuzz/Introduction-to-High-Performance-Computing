@@ -1,0 +1,14 @@
+Job start: Fri Oct 31 13:56:06 CET 2025
+SLURM_JOBID=14166965
+SLURM_JOB_NODELIST=jrc0093
+n_ranks = 8
+n_threads = 16
+n_num_procs = 1
+n_num_places = 1
+n_elem = 536870912
+n_iter = 256
+iter 128, Time per iteration: 0.606949
+iter 256, Time per iteration: 0.585250
+c[128128] = 0.000635
+Runtime: 152.601642 seconds
+Job end: Fri Oct 31 13:58:41 CET 2025

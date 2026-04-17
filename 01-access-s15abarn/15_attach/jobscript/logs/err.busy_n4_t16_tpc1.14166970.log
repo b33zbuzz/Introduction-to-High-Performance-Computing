@@ -1,0 +1,5 @@
+../build/busy: error while loading shared libraries: libcudart.so.12: cannot open shared object file: No such file or directory
+../build/busy: error while loading shared libraries: libcudart.so.12: cannot open shared object file: No such file or directory
+../build/busy: error while loading shared libraries: libcudart.so.12: cannot open shared object file: No such file or directory
+../build/busy: error while loading shared libraries: libcudart.so.12: cannot open shared object file: No such file or directory
+srun: error: jrc0552: tasks 0-3: Exited with exit code 127

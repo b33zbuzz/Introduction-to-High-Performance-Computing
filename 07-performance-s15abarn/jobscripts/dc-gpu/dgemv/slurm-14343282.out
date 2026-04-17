@@ -1,0 +1,62 @@
+Job start: Tue  6 Jan 22:00:08 CET 2026
+Report: Slurm Configuration
+Job ID: 14343282
+Node list: jrc0255
+Node cabinets and electric groups
+   ActiveFeatures=gpu,rack04,cell02
+
+Currently Loaded Modules:
+  1) Stages/2024     (S)   6) ncurses/.6.4 (H)  11) libarchive/3.6.2
+  2) GCCcore/.12.3.0 (H)   7) bzip2/.1.0.8 (H)  12) CMake/3.26.3
+  3) zlib/.1.2.13    (H)   8) OpenSSL/1.1       13) CUDA/12          (g)
+  4) binutils/.2.40  (H)   9) cURL/8.0.1
+  5) GCC/12.3.0           10) XZ/.5.4.2    (H)
+
+  Where:
+   H:  Hidden Module
+   S:  Module is Sticky, requires --force to unload or purge
+   g:  Built with GPU support
+
+ 
+
+
+  [01;33mThis stage is deprecated. Please consider moving to a new stage (2026
+or newer)[0m
+
+The following modules were not unloaded:
+  (Use "module --force purge" to unload all):
+
+  1) Stages/2024
+
+  [01;33mThis stage is deprecated. Please consider moving to a new stage (2026
+or newer)[0m
+
+
+dgemv
+                kernel        size        wset      niter   timing          gb         gbs       gflop      gflops
+                 dgemv         128   1.331e-04      75989    1.689   1.012e+01   5.988e+00   2.509e+00   1.485e+00
+                 dgemv         256   5.284e-04      62268    1.998   3.290e+01   1.647e+01   8.193e+00   4.102e+00
+                 dgemv         512   2.105e-03      37545    1.989   7.905e+01   3.974e+01   1.972e+01   9.916e+00
+                 dgemv        1024   8.405e-03      20045    2.005   1.685e+02   8.404e+01   4.208e+01   2.099e+01
+                 dgemv        2048   3.359e-02       3778    1.983   1.269e+02   6.398e+01   3.171e+01   1.599e+01
+                 dgemv        4096   1.343e-01       1876    2.037   2.519e+02   1.237e+02   6.296e+01   3.091e+01
+                 dgemv        8192   5.370e-01        929    1.970   4.989e+02   2.533e+02   1.247e+02   6.331e+01
+                 dgemv       16384   2.148e+00        416    1.881   8.935e+02   4.749e+02   2.234e+02   1.187e+02
+                 dgemv       32768   8.590e+00        183    1.834   1.572e+03   8.572e+02   3.930e+02   2.143e+02
+
+
+
+dgemv_kokkos_kernels
+                kernel        size        wset      niter   timing          gb         gbs       gflop      gflops
+  dgemv_kokkos_kernels         128   1.331e-04     108520    1.516   1.445e+01   9.530e+00   3.584e+00   2.364e+00
+  dgemv_kokkos_kernels         256   5.284e-04     126264    1.805   6.672e+01   3.696e+01   1.661e+01   9.203e+00
+  dgemv_kokkos_kernels         512   2.105e-03      67752    1.847   1.426e+02   7.722e+01   3.559e+01   1.927e+01
+  dgemv_kokkos_kernels        1024   8.405e-03     106498    1.637   8.951e+02   5.469e+02   2.236e+02   1.366e+02
+  dgemv_kokkos_kernels        2048   3.359e-02      36685    1.532   1.232e+03   8.045e+02   3.079e+02   2.010e+02
+  dgemv_kokkos_kernels        4096   1.343e-01      17894    1.928   2.403e+03   1.246e+03   6.006e+02   3.115e+02
+  dgemv_kokkos_kernels        8192   5.370e-01       4516    1.818   2.425e+03   1.334e+03   6.062e+02   3.335e+02
+  dgemv_kokkos_kernels       16384   2.148e+00       1163    1.771   2.498e+03   1.410e+03   6.244e+02   3.525e+02
+  dgemv_kokkos_kernels       32768   8.590e+00        284    1.748   2.440e+03   1.396e+03   6.099e+02   3.490e+02
+
+
+Job end: Tue  6 Jan 22:00:48 CET 2026

@@ -1,0 +1,14 @@
+1. Observed Performance Behavior:
+- Performance remains high while the working set fits within the cache hierarchy but drops sharply once it exceeds the available (aggregate) L3 capacity.
+- At this "performance cliff," the system transitions from being compute-bound to memory-bound, as the CPU must fetch data from the slower main memory (RAM) instead of the fast cache.
+- "Overtaking" Pattern: For small problem sizes, lower thread counts (16) perform best because the "work-per-thread" is low, and the parallel overhead of managing 64 threads exceeds the calculation time. As the problem size N increases, higher thread counts progressively overtake lower ones (32 passes 16 first, then 48 passes 16, then 64 passes 16) as the computational work becomes sufficient to amortize the OpenMP synchronization overhead.
+
+2. Thread Scaling and Aggregate L3 Limits:
+- The performance drop shifts to the right as the thread count increases because more threads engage more hardware resources.
+- Aggregate L3 Limit: This limit was added to visualize the total cache capacity available to each thread group.
+  - Calculation:
+      On the AMD EPYC 7742 architecture, 16 MiB of L3 cache is shared per 4-core Core Complex (CCX).
+      Aggregate L3 = (Threads / 4) times 16 MiB.
+      16 threads access 64 MiB
+      64 threads access the full 256 MiB per socket
+- The plot confirms that the performance crash for each thread count aligns almost perfectly with these calculated aggregate boundaries, proving that the limit of scaling in this regime is defined by the total available cache.
